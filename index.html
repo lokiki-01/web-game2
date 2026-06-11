@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="《罗杰疑案：金斯艾伯特的夜晚》侦探调查剧情游戏。">
+  <title>《罗杰疑案：金斯艾伯特的夜晚》侦探调查游戏</title>
+  <style>
+    :root {
+      --bg: #070403;
+      --ink: #130c08;
+      --panel: rgba(23, 15, 10, .82);
+      --panel-2: rgba(36, 24, 16, .88);
+      --red: #5a171d;
+      --red-2: #7b2a2f;
+      --gold: #b68a4c;
+      --paper: #d9c397;
+      --paper-2: #a99168;
+      --text: #f0e4cf;
+      --muted: #b7a88b;
+      --line: rgba(182, 138, 76, .3);
+      --shadow: 0 26px 70px rgba(0, 0, 0, .62);
+      --radius: 10px;
+      --serif: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+      --sans: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.68;
+      background:
+        radial-gradient(circle at 12% 6%, rgba(90, 23, 29, .42), transparent 34rem),
+        radial-gradient(circle at 90% 12%, rgba(182, 138, 76, .16), transparent 28rem),
+        linear-gradient(180deg, #050302 0%, #1b100b 45%, #050302 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+      opacity: .26;
+      mix-blend-mode: overlay;
+      background:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 3px 3px;
+    }
+    [hidden] { display: none !important; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      min-height: 56px;
+      z-index: 1000;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 18px;
+      padding: 0 28px;
+      background: rgba(20, 20, 20, .55);
+      border-bottom: 1px solid rgba(218, 177, 94, 0.18);
+      backdrop-filter: blur(8px);
+      box-shadow: none;
+    }
+    .brand strong {
+      display: block;
+      color: var(--paper);
+      font: 1.15rem/1.1 var(--serif);
+    }
+    .brand small { color: var(--gold); }
+    .status-pill, .save-pill {
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 14px;
+      color: var(--paper);
+      background: rgba(90, 23, 29, .28);
+      white-space: nowrap;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 18px rgba(182, 138, 76, .75);
+    }
+
+    .btn {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--text);
+      background: rgba(24, 16, 11, .8);
+      box-shadow: 0 12px 30px rgba(0,0,0,.24);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease, opacity .18s ease;
+    }
+    .btn:hover, .btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(182, 138, 76, .7);
+      box-shadow: 0 18px 44px rgba(0,0,0,.44), 0 0 28px rgba(182,138,76,.14);
+      outline: none;
+    }
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: .48;
+      transform: none;
+    }
+    .btn-primary {
+      color: #1b1009;
+      font-weight: 900;
+      background: linear-gradient(135deg, #d8b66f, #8c642d);
+    }
+    .btn-red { background: rgba(90, 23, 29, .48); }
+    .btn-small { min-height: 34px; padding: 6px 10px; font-size: .88rem; }
+
+    .hero {
+      box-sizing: border-box;
+      width: 100vw;
+      height: 100vh;
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      place-items: start center;
+      overflow: hidden;
+      background: #050403;
+    }
+    .poster-stage {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      background: #050403;
+    }
+    .poster-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(rgba(0,0,0,.15), rgba(0,0,0,.15));
+      z-index: 2;
+    }
+    .poster-image,
+    .home-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--gold);
+      font: .82rem/1.2 var(--serif);
+      text-transform: uppercase;
+    }
+    h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.12; letter-spacing: 0; }
+    .poster-hotspot {
+      position: absolute;
+      display: block;
+      z-index: 30;
+      border: none;
+      outline: none;
+      padding: 0;
+      background: transparent;
+      color: transparent;
+      font-size: 0;
+      overflow: hidden;
+      cursor: pointer;
+      text-shadow: none;
+      box-shadow: none;
+    }
+    .poster-hotspot:hover {
+      background: transparent;
+    }
+    .poster-hotspot:focus-visible {
+      outline: 2px solid rgba(216, 182, 111, .72);
+      outline-offset: 4px;
+      border-radius: 10px;
+    }
+    .start-hotspot {
+      left: 38%;
+      top: 66.67%;
+      width: 13.54%;
+      height: 8.33%;
+    }
+    .character-hotspot {
+      left: 18.9%;
+      top: 87.5%;
+      width: 8.8%;
+      height: 8.1%;
+    }
+    .clue-hotspot {
+      left: 29.4%;
+      top: 87.5%;
+      width: 8.8%;
+      height: 8.1%;
+    }
+    .testimony-hotspot {
+      left: 39.8%;
+      top: 87.5%;
+      width: 8.8%;
+      height: 8.1%;
+    }
+    .board-hotspot {
+      left: 50.2%;
+      top: 87.5%;
+      width: 8.8%;
+      height: 8.1%;
+    }
+    .relationship-hotspot {
+      left: 60.6%;
+      top: 87.5%;
+      width: 8.8%;
+      height: 8.1%;
+    }
+    .casefile-hotspot {
+      left: 71%;
+      top: 87.5%;
+      width: 8.8%;
+      height: 8.1%;
+    }
+    .hotspot-debug-panel {
+      display: none;
+      position: fixed;
+      top: 76px;
+      right: 18px;
+      z-index: 10000;
+      width: 310px;
+      max-height: calc(100vh - 96px);
+      overflow: auto;
+      padding: 14px;
+      border: 2px solid #ffcc66;
+      border-radius: 8px;
+      color: #fff;
+      background: rgba(0,0,0,.78);
+      font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      box-shadow: 0 18px 50px rgba(0,0,0,.45);
+    }
+    .hotspot-debug-panel strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #ffcc66;
+      font-size: 15px;
+    }
+    .hotspot-debug-panel pre {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+    .poster-hotspots {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100vw;
+      height: 100vh;
+      transform: none;
+      z-index: 20;
+    }
+    .section { padding: clamp(54px, 8vw, 98px) clamp(14px, 3vw, 44px); }
+    .section-title { max-width: 840px; margin: 0 auto 28px; text-align: center; }
+    .section-title h2 {
+      margin: 0 0 10px;
+      color: #f0d9a7;
+      font-size: clamp(1.8rem, 4vw, 3.6rem);
+    }
+    .section-title p { margin: 0; color: var(--muted); }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    .game-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(330px, .7fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .main-stack, .side-stack { display: grid; gap: 18px; }
+    .story-card, .scene-card, .side-card, .board-card, .deduction-card { padding: clamp(18px, 3vw, 30px); }
+    .chapter-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--gold);
+      font-family: var(--serif);
+    }
+    .progress-track {
+      height: 9px;
+      margin: 16px 0 22px;
+      overflow: hidden;
+      border: 1px solid rgba(182,138,76,.28);
+      border-radius: 999px;
+      background: rgba(0,0,0,.42);
+    }
+    .progress-track span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--red-2), var(--gold));
+      transition: width .45s ease;
+    }
+    .story-card h2 { margin: 0 0 14px; color: #f0d9a7; font-size: clamp(1.8rem, 3.5vw, 3rem); }
+    .story-text { margin: 0; color: #dfd0b4; }
+    .unlock-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .mini-box {
+      padding: 14px;
+      border: 1px solid rgba(182,138,76,.2);
+      border-radius: 8px;
+      background: rgba(255,255,255,.035);
+    }
+    .mini-box strong { color: var(--paper); }
+    .mini-box p { margin: 7px 0 0; color: var(--muted); }
+
+    .scene-visual {
+      height: min(58vw, 470px);
+      min-height: 340px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(182,138,76,.24);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #17110d, #070504);
+      box-shadow: inset 0 -80px 100px rgba(0,0,0,.62);
+    }
+    .scene-visual::before, .scene-visual::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+    .scene-visual::before {
+      opacity: .86;
+      background:
+        radial-gradient(circle at 22% 16%, rgba(182,138,76,.22), transparent 9rem),
+        repeating-linear-gradient(110deg, transparent 0 18px, rgba(218,229,228,.075) 19px 21px);
+    }
+    .scene-visual.manor::after {
+      inset: auto 10% 12% 10%;
+      height: 45%;
+      background: linear-gradient(#2a180f, #080504);
+      clip-path: polygon(0 100%, 0 40%, 15% 40%, 18% 20%, 28% 20%, 31% 40%, 46% 40%, 50% 0, 54% 40%, 70% 40%, 73% 18%, 83% 18%, 86% 40%, 100% 40%, 100% 100%);
+    }
+    .scene-visual.study::after {
+      inset: 18% 12% 12%;
+      background:
+        linear-gradient(90deg, transparent 12%, rgba(182,138,76,.35) 13% 15%, transparent 16% 84%, rgba(182,138,76,.35) 85% 87%, transparent 88%),
+        linear-gradient(#1e120c, #070504);
+      clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%);
+    }
+    .scene-visual.window::after {
+      inset: 14% 25% 16%;
+      background:
+        linear-gradient(90deg, transparent 48%, rgba(182,138,76,.6) 49% 51%, transparent 52%),
+        linear-gradient(180deg, transparent 48%, rgba(182,138,76,.6) 49% 51%, transparent 52%),
+        rgba(12,18,20,.9);
+    }
+    .scene-visual.letter::after {
+      inset: 16% 19%;
+      background: linear-gradient(135deg, #d8bd82, #8b6a3e);
+      clip-path: polygon(0 0, 100% 5%, 94% 100%, 7% 92%);
+    }
+    .hotspot {
+      position: absolute;
+      left: calc(var(--x) * 1%);
+      top: calc(var(--y) * 1%);
+      z-index: 5;
+      transform: translate(-50%, -50%);
+      min-width: 38px;
+      height: 38px;
+      border: 1px solid rgba(238,213,166,.7);
+      border-radius: 999px;
+      color: #1d1108;
+      background: radial-gradient(circle, #e1bd72, #9a682f);
+      box-shadow: 0 0 0 0 rgba(182,138,76,.42), 0 12px 26px rgba(0,0,0,.46);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    .hotspot.done {
+      color: var(--paper);
+      background: rgba(19,12,8,.78);
+      animation: none;
+    }
+    .hotspot.required:not(.done)::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border: 1px solid rgba(182,138,76,.52);
+      border-radius: inherit;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(182,138,76,.36), 0 12px 26px rgba(0,0,0,.46); }
+      50% { box-shadow: 0 0 0 9px rgba(182,138,76,0), 0 12px 26px rgba(0,0,0,.46); }
+    }
+    .scene-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .chapter-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      min-height: 36px;
+      border: 1px solid rgba(182,138,76,.22);
+      border-radius: 7px;
+      color: var(--muted);
+      background: rgba(0,0,0,.22);
+    }
+    .tab-btn.active {
+      color: #1b1009;
+      font-weight: 900;
+      background: linear-gradient(135deg, #d8b66f, #8c642d);
+    }
+    .side-pane { display: none; }
+    .side-pane.active { display: grid; gap: 10px; }
+    .list-card {
+      padding: 13px;
+      border: 1px solid rgba(182,138,76,.18);
+      border-radius: 8px;
+      color: var(--text);
+      text-align: left;
+      background: rgba(255,255,255,.035);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .list-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: rgba(182,138,76,.56);
+      background: rgba(255,255,255,.055);
+    }
+    .list-card:disabled { cursor: not-allowed; opacity: .48; filter: grayscale(1); }
+    .list-card h4 { margin: 0 0 5px; color: #f0d9a7; }
+    .list-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 8px;
+      border: 1px solid rgba(182,138,76,.22);
+      border-radius: 999px;
+      color: var(--paper);
+      font-size: .78rem;
+      background: rgba(90,23,29,.24);
+    }
+    .chip.critical { color: #1b1009; background: linear-gradient(135deg, #d8b66f, #8c642d); }
+    .chip.false { background: rgba(90,23,29,.5); }
+    .chip.pending { background: rgba(106, 96, 76, .36); }
+
+    .score-row { display: grid; gap: 8px; }
+    .score-item span { display: flex; justify-content: space-between; color: var(--muted); font-size: .9rem; }
+    .score-bar {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(0,0,0,.42);
+      border: 1px solid rgba(182,138,76,.18);
+    }
+    .score-bar i {
+      display: block;
+      height: 100%;
+      width: var(--score);
+      background: linear-gradient(90deg, var(--gold), var(--red-2));
+      transition: width .35s ease;
+    }
+
+    .relation-net {
+      min-height: 310px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(182,138,76,.18);
+      border-radius: 8px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(182,138,76,.1), transparent 12rem),
+        rgba(0,0,0,.18);
+    }
+    .node {
+      position: absolute;
+      left: calc(var(--x) * 1%);
+      top: calc(var(--y) * 1%);
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(182,138,76,.34);
+      border-radius: 50%;
+      color: var(--gold);
+      background: rgba(12,8,6,.88);
+      font-family: var(--serif);
+      box-shadow: 0 12px 30px rgba(0,0,0,.34);
+    }
+    .edge {
+      position: absolute;
+      left: calc(var(--x) * 1%);
+      top: calc(var(--y) * 1%);
+      width: var(--w);
+      transform: rotate(var(--r));
+      transform-origin: left center;
+      border-top: 1px solid rgba(182,138,76,.32);
+    }
+    .edge-label {
+      position: absolute;
+      left: 50%;
+      top: -13px;
+      transform: translateX(-50%);
+      padding: 1px 6px;
+      border-radius: 999px;
+      color: var(--paper);
+      background: rgba(7,4,3,.84);
+      font-size: .72rem;
+      white-space: nowrap;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, .55fr);
+      gap: 16px;
+    }
+    .board-items {
+      min-height: 170px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      align-content: start;
+    }
+    .board-item {
+      padding: 12px;
+      border: 1px solid rgba(182,138,76,.22);
+      border-radius: 8px;
+      color: var(--text);
+      text-align: left;
+      background: rgba(255,255,255,.035);
+    }
+    .board-item.selected {
+      border-color: rgba(182,138,76,.76);
+      box-shadow: 0 0 0 2px rgba(182,138,76,.18);
+    }
+    .board-item strong { display: block; color: var(--paper); }
+    .board-item small { color: var(--muted); }
+    .link-panel select { width: 100%; margin: 8px 0 10px; }
+    .record-list { display: grid; gap: 8px; max-height: 210px; overflow: auto; padding-right: 4px; }
+    .record {
+      padding: 10px;
+      border: 1px solid rgba(182,138,76,.16);
+      border-radius: 8px;
+      color: var(--muted);
+      background: rgba(0,0,0,.16);
+    }
+
+    .deduction-card { max-width: 1050px; margin: 0 auto; }
+    .suspects {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .suspect-option {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 14px;
+      border: 1px solid rgba(182,138,76,.2);
+      border-radius: 8px;
+      background: rgba(255,255,255,.035);
+    }
+    .suspect-option:has(input:checked) {
+      border-color: rgba(182,138,76,.72);
+      background: rgba(182,138,76,.1);
+    }
+    .suspect-option input { margin-top: 6px; accent-color: var(--gold); }
+    .truth-panel {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid rgba(123,43,43,.7);
+      border-radius: 8px;
+      background: linear-gradient(145deg, rgba(90,23,29,.36), rgba(8,5,4,.92));
+      animation: fadeUp .35s ease both;
+    }
+    .result-banner {
+      padding: 13px 14px;
+      border-radius: 8px;
+      color: #1b1008;
+      font-weight: 900;
+      background: linear-gradient(135deg, #d8b66f, #8c642d);
+    }
+    .result-banner.wrong {
+      color: var(--paper);
+      background: linear-gradient(135deg, #6d2026, #1a0c09);
+    }
+    .recap-grid { display: grid; gap: 12px; margin-top: 14px; }
+    .recap {
+      padding: 14px;
+      border: 1px solid rgba(182,138,76,.18);
+      border-radius: 8px;
+      background: rgba(255,255,255,.035);
+    }
+    .recap h4 { margin: 0 0 6px; color: var(--paper); }
+    .recap p { margin: 0; color: var(--muted); }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(8px);
+      animation: fade .18s ease both;
+    }
+    .modal-card {
+      width: min(700px, 100%);
+      max-height: min(82svh, 740px);
+      overflow: auto;
+      padding: clamp(20px, 4vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(14,10,8,.97);
+      box-shadow: var(--shadow);
+      animation: fadeUp .22s ease both;
+    }
+    .modal-card h3 { margin: 0 0 12px; color: #f0d9a7; font-size: 2rem; }
+    .modal-card p { color: var(--muted); }
+    .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .toast {
+      position: fixed;
+      right: clamp(14px, 4vw, 40px);
+      bottom: 22px;
+      z-index: 120;
+      max-width: min(460px, calc(100vw - 28px));
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--paper);
+      background: rgba(13,9,7,.96);
+      box-shadow: var(--shadow);
+      animation: fadeUp .22s ease both;
+    }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 22px clamp(14px, 3vw, 44px);
+      border-top: 1px solid rgba(182,138,76,.18);
+      color: var(--muted);
+      background: #050302;
+    }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="status-pill"><span class="dot"></span><span id="caseStatus">案件状态：未开始</span></div>
+    <div class="save-pill" id="saveStatus">本地存档：待同步</div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="poster-stage" id="posterStage">
+      <img class="poster-image home-poster" src="assets/images/cover-home.jpg" alt="罗杰疑案首页海报">
+    </div>
+    <div class="poster-hotspots">
+      <button class="poster-hotspot start-hotspot" type="button" data-debug-name="开始调查">开始调查</button>
+      <button class="poster-hotspot character-hotspot" type="button" data-debug-name="人物图鉴">人物图鉴</button>
+      <button class="poster-hotspot clue-hotspot" type="button" data-debug-name="线索档案">线索档案</button>
+      <button class="poster-hotspot testimony-hotspot" type="button" data-debug-name="证词记录">证词记录</button>
+      <button class="poster-hotspot board-hotspot" type="button" data-debug-name="推理板">推理板</button>
+      <button class="poster-hotspot relationship-hotspot" type="button" data-debug-name="关系图谱">关系图谱</button>
+      <button class="poster-hotspot casefile-hotspot" type="button" data-debug-name="案卷笔记">案卷笔记</button>
+    </div>
+    <aside class="hotspot-debug-panel" aria-live="polite">
+      <strong>Hotspot Debug Panel</strong>
+      <pre id="hotspotDebugText"></pre>
+    </aside>
+  </section>
+
+  <main class="section" id="game">
+    <div class="section-title">
+      <p class="eyebrow">Investigation Desk</p>
+      <h2>调查台</h2>
+      <p>阅读剧情后进入场景调查。完成关键调查点和阶段性推理，才可推进下一章。</p>
+    </div>
+
+    <div class="game-layout">
+      <div class="main-stack">
+        <article class="story-card panel">
+          <div class="chapter-head">
+            <span id="chapterLabel">尚未开幕</span>
+            <span id="progressText">0 / 12</span>
+          </div>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <p class="eyebrow" id="chapterKicker">Case Story</p>
+          <h2 id="chapterTitle">等待调查开始</h2>
+          <p class="story-text" id="chapterStory">点击“开始调查”，第一份夜色中的记录将在这里展开。</p>
+          <div class="unlock-row">
+            <div class="mini-box"><strong>本章解锁人物</strong><p id="chapterPeople">尚未解锁</p></div>
+            <div class="mini-box"><strong>本章线索变化</strong><p id="chapterClues">尚未发现</p></div>
+          </div>
+        </article>
+
+        <article class="scene-card panel">
+          <p class="eyebrow">Scene Investigation</p>
+          <h2 id="sceneTitle">调查场景未开启</h2>
+          <div class="scene-visual manor" id="sceneVisual"></div>
+          <div class="scene-footer">
+            <span id="sceneProgress">关键调查点：0 / 0</span>
+            <div class="chapter-actions">
+              <button class="btn" id="deductionPromptBtn" type="button" hidden>阶段性推理</button>
+              <button class="btn btn-primary" id="nextBtn" type="button">下一章</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="board-card panel">
+          <p class="eyebrow">Reasoning Board</p>
+          <h2>推理板</h2>
+          <div class="board-grid">
+            <div>
+              <div class="board-items" id="boardItems"></div>
+              <p class="story-text" id="boardHint">将人物、线索或证词加入推理板后，可选择两张卡片建立关联。</p>
+            </div>
+            <aside class="link-panel">
+              <div class="mini-box">
+                <strong>建立关联</strong>
+                <p id="selectedCardsText">尚未选择两张卡片</p>
+                <select id="relationType">
+                  <option value="动机">动机</option>
+                  <option value="时间矛盾">时间矛盾</option>
+                  <option value="证词矛盾">证词矛盾</option>
+                  <option value="伪装">伪装</option>
+                  <option value="误导">误导</option>
+                  <option value="可疑关系">可疑关系</option>
+                </select>
+                <button class="btn btn-primary" id="createLinkBtn" type="button">保存关联</button>
+              </div>
+              <h3>推理记录</h3>
+              <div class="record-list" id="reasoningRecords"></div>
+            </aside>
+          </div>
+        </article>
+      </div>
+
+      <aside class="side-stack">
+        <section class="side-card panel" id="casefilePanel">
+          <div class="tabs" id="sideTabs"></div>
+          <div class="side-pane active" id="pane-people"></div>
+          <div class="side-pane" id="pane-clues"></div>
+          <div class="side-pane" id="pane-testimonies"></div>
+          <div class="side-pane" id="pane-suspects"></div>
+          <div class="side-pane" id="pane-relations"></div>
+        </section>
+        <section class="side-card panel">
+          <p class="eyebrow">Poirot Note</p>
+          <h2>波洛推理笔记</h2>
+          <p id="poirotNote" class="story-text">真正重要的，不只是你看见了什么，还有是谁让你看见这些。</p>
+        </section>
+        <section class="side-card panel">
+          <p class="eyebrow">Deduction Trail</p>
+          <h2>阶段性推理记录</h2>
+          <div class="record-list" id="deductionTrail"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <section class="section" id="final">
+    <div class="section-title">
+      <p class="eyebrow">Final Deduction</p>
+      <h2>终局推理页</h2>
+      <p>全部章节完成后开放。提交前不会展示完整真相。</p>
+    </div>
+    <article class="deduction-card panel">
+      <div id="finalLock">
+        <h3>终局尚未开放</h3>
+        <p class="story-text">请完成全部章节调查、关键热点与阶段性推理。终局前不会显示凶手身份、完整作案过程或最终叙事手法。</p>
+      </div>
+      <form id="finalForm" hidden>
+        <h3>请选择你认为的凶手</h3>
+        <div class="suspects" id="finalSuspects"></div>
+        <button class="btn btn-primary" type="submit">提交推理</button>
+      </form>
+      <div id="truthPanel" hidden></div>
+    </article>
+  </section>
+
+  <div class="modal" id="modal" hidden></div>
+  <div class="toast" id="toast" hidden></div>
+
+  <footer>
+    <span>本地存档会自动保存到浏览器 localStorage。</span>
+    <button class="btn btn-red" id="restartFooterBtn" type="button">重新开始</button>
+  </footer>
+
+  <script>
+    /* =====================================================
+       CASE_DATA 是唯一案件数据入口。
+       后续制作新案件时，优先替换本对象，不需要改 UI 渲染函数。
+       防剧透规则：
+       - finalReveal 里的内容只在 submitFinal 后渲染。
+       - 终局前人物、关系、嫌疑度均使用 public 字段。
+       - 终局前不在可见 UI 中显示凶手身份、最终叙事手法、医生与勒索真实关系。
+       ===================================================== */
+    const CASE_DATA = {
+      title: "罗杰疑案：金斯艾伯特的夜晚",
+      storageKey: "ackroyd-investigation-game-v1",
+      people: [
+        { id: "doctor", name: "詹姆斯·谢泼德医生", chapter: "序章", role: "本村医生、故事叙述者", public: "冷静的村医，以旁观者姿态记录案件。", suspicion: "掌握大量一手信息，但调查早期更像记录者。", status: "持续记录案情。", final: "真正的凶手，利用叙述身份隐藏关键行动。" },
+        { id: "caroline", name: "卡洛琳·谢泼德", chapter: "第1章", role: "医生的姐姐", public: "消息灵通，观察敏锐，常从闲谈中捕捉真相碎片。", suspicion: "她的话未必全准，却经常指出方向。", status: "提供小镇流言。" },
+        { id: "ferrars", name: "弗拉尔斯太太", chapter: "第1章", role: "已故富孀", public: "死亡看似自杀，却牵出长期勒索的阴影。", suspicion: "她不是命案现场的人，却是阴影源头。", status: "已故。" },
+        { id: "roger", name: "罗杰·艾克罗伊德", chapter: "第2章", role: "庄园主人，本案死者", public: "得知某个秘密后极度不安，当晚在书房遇害。", suspicion: "掌握足以改变局面的信息。", status: "遇害。" },
+        { id: "parker", name: "帕克", chapter: "第2章", role: "庄园管家", public: "举止谨慎，有不光彩过去，因此一度成为怀疑对象。", suspicion: "过去污点让他显得可疑。", status: "接受询问。" },
+        { id: "flora", name: "弗洛拉·艾克罗伊德", chapter: "第3章", role: "罗杰的侄女", public: "年轻、焦虑，证词中存在令人不安的矛盾。", suspicion: "关键时间点的说法经不起追问。", status: "嫌疑上升。" },
+        { id: "blunt", name: "布伦特少校", chapter: "第4章", role: "罗杰好友，退伍军人", public: "沉稳自持，案发当晚留宿庄园。", suspicion: "身处庄园，但暂未发现直接疑点。", status: "纳入调查范围。" },
+        { id: "poirot", name: "赫尔克里·波洛", chapter: "第5章", role: "隐居乡间的名侦探", public: "外表悠闲，实则极擅长从细节中发现谎言。", suspicion: "不是嫌疑人，而是推动真相显形的人。", status: "接手调查。" }
+      ],
+      clues: [
+        { id: "clue-ferrars-death", title: "弗拉尔斯太太死因存疑", shortText: "她的死亡并不平静。", detail: "表面像私人绝望，但长期勒索的阴影越来越清晰。", source: "剧情自动获得", chapter: "序章", type: "testimony", importance: "pending", spoilerSafe: true },
+        { id: "clue-roger-anxiety", title: "罗杰的焦躁", shortText: "亲密关系与秘密让他失去从容。", detail: "罗杰急切邀请医生前往庄园，仿佛某个名字即将从黑暗里浮出。", source: "剧情自动获得", chapter: "第1章", type: "motive", importance: "critical", spoilerSafe: true },
+        { id: "clue-locked-study", title: "密闭书房", shortText: "现场呈现被封住的状态。", detail: "门、窗与走廊让调查者困惑，像凶手从空气里来，又从空气里离开。", source: "调查门锁获得", chapter: "第2章", type: "scene", importance: "critical", spoilerSafe: true },
+        { id: "clue-letter", title: "揭露勒索者的信件", shortText: "桌上曾有一封重要来信。", detail: "它被认为写有勒索者身份，却没能以完整状态留下。", source: "调查书桌获得", chapter: "第2章", type: "document", importance: "critical", spoilerSafe: true },
+        { id: "clue-parker-nerves", title: "管家的紧张", shortText: "帕克对书房异常敏感。", detail: "帕克的迟疑真实存在，但这种紧张可能来自别的秘密。", source: "询问管家获得", chapter: "第2章", type: "testimony", importance: "misleading", spoilerSafe: true },
+        { id: "clue-flora-lie", title: "弗洛拉证词矛盾", shortText: "她在关键时间点可能撒谎。", detail: "她声称见过罗杰，但神情与细节无法互相支撑。", source: "证词矛盾解锁", chapter: "第3章", type: "testimony", importance: "critical", spoilerSafe: true },
+        { id: "clue-blunt-stay", title: "布伦特留宿庄园", shortText: "他在案发夜位于庄园之内。", detail: "少校沉默而克制，没有直接指向暴力，却必须进入时间表。", source: "剧情自动获得", chapter: "第4章", type: "timeline", importance: "pending", spoilerSafe: true },
+        { id: "clue-parker-theft", title: "帕克的过去", shortText: "旧污点并不等于本案杀意。", detail: "他确有盗窃前科，但他的秘密更像遮羞，而非遮血。", source: "调查证词获得", chapter: "第6章", type: "character", importance: "misleading", spoilerSafe: true },
+        { id: "clue-flora-theft", title: "弗洛拉的坦白", shortText: "她的谎言另有原因。", detail: "弗洛拉承认说谎，动机源于偷窃后的恐惧与羞耻。", source: "证词推翻获得", chapter: "第7章", type: "character", importance: "critical", spoilerSafe: true },
+        { id: "clue-voice", title: "书房交谈声", shortText: "案发时似乎有两人对话。", detail: "声音让死亡时间变得模糊，也让调查方向被推向某个看似自然的结论。", source: "调查走廊获得", chapter: "第8章", type: "sound", importance: "critical", spoilerSafe: true },
+        { id: "clue-window-shadow", title: "窗边人影", shortText: "雨夜窗外出现可疑轮廓。", detail: "它足够醒目，也足够像一个被安排好的舞台提示。", source: "调查窗户获得", chapter: "第8章", type: "scene", importance: "misleading", spoilerSafe: true },
+        { id: "clue-damaged-letter", title: "信件内容受损", shortText: "最关键部分被破坏。", detail: "被拿走的不是纸，而是调查者最需要的一段指向。", source: "调查壁炉获得", chapter: "第9章", type: "document", importance: "critical", spoilerSafe: true },
+        { id: "clue-extortion-link", title: "勒索者与命案相连", shortText: "两起阴影可能源于同一只手。", detail: "若有人害怕信件公开，他就拥有最紧迫的行动理由。", source: "波洛推理获得", chapter: "第9章", type: "motive", importance: "critical", spoilerSafe: true },
+        { id: "clue-narrative-gap", title: "记录中的空白", shortText: "过分顺畅的记录值得重新审视。", detail: "当事实被讲得太平整，调查者应当寻找被略过的缝隙。", source: "阶段性推理获得", chapter: "第10章", type: "logic", importance: "pending", spoilerSafe: true }
+      ],
+      testimonies: [
+        { id: "test-caroline-01", characterId: "caroline", chapter: "第1章", text: "弗拉尔斯太太不像会毫无缘由走向绝路，她最近像被什么东西追赶。", status: "unverified", contradictionWith: [], afterRevealStatus: "可信", revealText: "她的观察与后续勒索线索相互印证。" },
+        { id: "test-parker-01", characterId: "parker", chapter: "第2章", text: "我只是按铃声和规矩行事，书房里的事我没有插手。", status: "unverified", contradictionWith: ["clue-parker-nerves"], afterRevealStatus: "隐瞒部分事实", revealText: "帕克确实隐瞒旧事，但这不等于参与谋杀。" },
+        { id: "test-flora-01", characterId: "flora", chapter: "第3章", text: "我在九点四十五分见过叔叔，他当时还活着。", status: "unverified", contradictionWith: ["clue-flora-lie", "clue-flora-theft"], afterRevealStatus: "已推翻", revealText: "弗洛拉后来承认自己说谎。" },
+        { id: "test-blunt-01", characterId: "blunt", chapter: "第4章", text: "我留宿庄园，但没有进入罗杰的书房。", status: "unverified", contradictionWith: ["clue-blunt-stay"], afterRevealStatus: "可信", revealText: "他的留宿事实成立，但没有直接指向作案。" },
+        { id: "test-witness-voice", characterId: "parker", chapter: "第8章", text: "案发时，书房里像是有两个人正在交谈。", status: "unverified", contradictionWith: ["clue-voice"], afterRevealStatus: "存疑", revealText: "声音存在，但它的来源和意义仍需重新判断。" }
+      ],
+      relations: [
+        { a: "doctor", b: "caroline", type: "亲属", unlock: 0 },
+        { a: "roger", b: "parker", type: "雇佣", unlock: 2 },
+        { a: "roger", b: "flora", type: "亲属", unlock: 3 },
+        { a: "roger", b: "blunt", type: "朋友", unlock: 4 },
+        { a: "poirot", b: "doctor", type: "调查", unlock: 5 },
+        { a: "flora", b: "roger", type: "隐瞒", unlock: 7 },
+        { a: "ferrars", b: "roger", type: "恋情", unlock: 1 },
+        { a: "doctor", b: "ferrars", type: "勒索", unlock: "final" },
+        { a: "doctor", b: "roger", type: "凶案核心", unlock: "final" }
+      ],
+      suspectBase: { doctor: 8, parker: 22, flora: 16, blunt: 12, caroline: 5 },
+      chapters: [
+        {
+          id: "chapter-00", title: "序章：小镇阴影", sceneClass: "window",
+          story: "弗拉尔斯太太离奇离世的消息在清晨传遍金斯艾伯特。雨水敲着诊所窗玻璃，像有人用指节提醒：平静只是村庄最擅长的伪装。谢泼德医生以叙述者身份登场，冷静记录病历、闲谈与每一次迟疑。他看似站在事件边缘，却比任何人都更早接触到死亡留下的寒意。小镇的裂缝不是从尖叫开始，而是从人们突然降低的声音开始。",
+          unlockPeople: ["doctor"], storyClues: ["clue-ferrars-death"], testimonies: [],
+          suspectDelta: { doctor: 2, parker: 0, flora: 0, blunt: 0, caroline: 0 },
+          poirotNote: "一桩死亡若过分安静，往往是因为有人替它压低了声音。",
+          investigationScene: {
+            title: "清晨的诊所与小镇街口",
+            hotspots: [
+              { id: "window", label: "雨窗", x: 22, y: 34, required: true, description: "雨水把街景涂成模糊的墨迹，行人交谈时会下意识避开弗拉尔斯太太的名字。" },
+              { id: "casebook", label: "病历本", x: 48, y: 58, required: true, description: "医生的记录整齐克制，几乎没有情绪。这种克制让整件事显得更冷。" },
+              { id: "street", label: "街角闲谈", x: 75, y: 47, description: "几个村民在邮局外压低声音，他们更愿意说‘不寻常’，而不是说‘可怕’。" }
+            ]
+          }
+        },
+        {
+          id: "chapter-01", title: "第1章：姐姐的闲谈", sceneClass: "letter",
+          story: "卡洛琳坐在窗边谈起镇上的传闻，语气像在整理一篮刚摘下的浆果，随意，却颗颗带刺。她暗示弗拉尔斯太太并非单纯自尽，那位富孀生前似乎长期被某个看不见的人勒住喉咙。傍晚时分，罗杰·艾克罗伊德的邀约急促送到诊所，措辞克制，笔迹却泄露焦躁。他需要医生立刻前往庄园，仿佛迟一刻，某个秘密就会先于他开口。",
+          unlockPeople: ["caroline", "ferrars"], storyClues: ["clue-roger-anxiety"], testimonies: ["test-caroline-01"],
+          suspectDelta: { doctor: 1, parker: 0, flora: 0, blunt: 0, caroline: 5 },
+          poirotNote: "有时，闲谈不是噪音，而是事实在穿家常衣服。",
+          investigationScene: {
+            title: "谢泼德家的早餐桌",
+            hotspots: [
+              { id: "tea", label: "早餐桌", x: 35, y: 55, required: true, description: "茶杯边缘还留着热气。卡洛琳的每句话都像不经意，却精准落在要害。" },
+              { id: "telegram", label: "邀约便笺", x: 61, y: 42, required: true, description: "罗杰的便笺写得克制，但墨迹停顿处显出焦躁。" },
+              { id: "curtain", label: "窗帘", x: 78, y: 28, description: "从这里能看见邮差经过。小镇里的消息通常比信件先到。" }
+            ]
+          }
+        },
+        {
+          id: "chapter-02", title: "第2章：书房里的死亡", sceneClass: "study",
+          story: "罗杰在书房内阅读一封来信，据说那封信将揭露勒索者的身份。油灯把他的影子压在墙上，纸页翻动声短促得像倒计时。随后，庄园被一声发现尸体的惊呼撕开：罗杰死在密闭书房中，门窗像忠诚的仆人般保持沉默。管家帕克的行为显得异常，他过分谨慎，过分留意每个人的目光。现场的空气绷得很紧，仿佛那封信仍在桌上燃烧。",
+          unlockPeople: ["roger", "parker"], storyClues: [], testimonies: ["test-parker-01"],
+          suspectDelta: { doctor: 1, parker: 38, flora: 4, blunt: 5, caroline: 0 },
+          poirotNote: "门锁会说话，但它说的未必是最重要的那一句。",
+          investigationScene: {
+            title: "罗杰的密闭书房",
+            hotspots: [
+              { id: "desk", label: "书桌", x: 42, y: 58, required: true, description: "桌上散落着信纸，墨水尚未完全干透。某些内容显然被急切翻动过。", unlockClues: ["clue-letter"] },
+              { id: "lock", label: "门锁", x: 18, y: 48, required: true, description: "门锁看似正常，却把所有人的想象都困在‘密室’二字里。", unlockClues: ["clue-locked-study"] },
+              { id: "bell", label: "铃绳", x: 56, y: 34, description: "铃绳静静垂着。帕克对这片区域的反应有些过分紧张。", unlockClues: ["clue-parker-nerves"] },
+              { id: "rug", label: "地毯", x: 66, y: 73, description: "地毯纹路复杂，足以掩盖许多细微移动。" },
+              { id: "fire", label: "壁炉", x: 82, y: 50, description: "炉火不旺，但灰烬像刚被人拨动过。" }
+            ]
+          },
+          choices: [
+            { text: "优先调查书房门锁", feedback: "门锁看似正常，但它也许不是密室的关键。" },
+            { text: "询问管家帕克", feedback: "帕克的慌张是真实的，真实却不一定指向谋杀。" },
+            { text: "查看桌上的信件", feedback: "信件能照亮动机，也可能被人故意遮去最亮的一角。" }
+          ],
+          deductionQuestion: { question: "目前你认为谁最可疑？", options: ["parker", "flora", "blunt", "doctor"], saveAs: "chapter02Suspicion" }
+        },
+        {
+          id: "chapter-03", title: "第3章：矛盾的证词", sceneClass: "letter",
+          story: "弗洛拉声称自己曾在特定时间见过罗杰。她的话听上去完整，像一张被熨平的餐巾，可波洛只问了几个细节，褶皱便重新浮现。她的神情比答案先一步逃开，手指无意识地摩挲袖口，仿佛那里藏着比证词更真实的东西。庄园里的目光转向这位年轻女子，她的沉默与慌张成为案件第一个清晰裂痕。",
+          unlockPeople: ["flora"], storyClues: [], testimonies: ["test-flora-01"],
+          suspectDelta: { doctor: 0, parker: -4, flora: 42, blunt: 4, caroline: 0 },
+          poirotNote: "有些人撒谎，是为了隐藏罪；有些人撒谎，只是为了隐藏羞耻。",
+          investigationScene: {
+            title: "庄园会客厅",
+            hotspots: [
+              { id: "clock", label: "壁钟", x: 38, y: 30, required: true, description: "壁钟的时间被多次提起。越多人强调同一时间，它越需要被核对。" },
+              { id: "flora-seat", label: "弗洛拉座位", x: 52, y: 61, required: true, description: "她避开了关于细节的追问，像怕某个小动作被放大。", unlockClues: ["clue-flora-lie"] },
+              { id: "letters", label: "小抽屉", x: 70, y: 58, description: "抽屉被关得很紧，不像无意碰过。" }
+            ]
+          },
+          deductionQuestion: { question: "你认为弗洛拉是否说谎？", options: ["是，她隐瞒了行动", "否，她只是紧张", "暂时无法判断"], saveAs: "floraTruth" }
+        },
+        {
+          id: "chapter-04", title: "第4章：沉默的少校", sceneClass: "manor",
+          story: "布伦特少校在庄园里显得格外沉稳。他是罗杰的旧友，熟悉这个家族的骄傲、窘迫与那些不能端上餐桌的话题。案发当晚他留宿庄园，这一点足以让他的名字被写进调查簿；可他回答问题时克制得近乎军令，既不急于辩解，也不主动靠近真相。案件暂时陷入僵局，所有人都有阴影，却没有哪一道阴影足够长。",
+          unlockPeople: ["blunt"], storyClues: ["clue-blunt-stay"], testimonies: ["test-blunt-01"],
+          suspectDelta: { doctor: 0, parker: -6, flora: -2, blunt: 28, caroline: 0 },
+          poirotNote: "沉默有时是防御，有时只是习惯。侦探必须分清二者。",
+          investigationScene: {
+            title: "庄园花园小径",
+            hotspots: [
+              { id: "path", label: "花园小径", x: 34, y: 68, required: true, description: "泥土被雨水压平，只有零散痕迹残留。它们不足以单独证明任何人的行动。" },
+              { id: "bench", label: "长椅", x: 58, y: 54, description: "少校曾在这里独自停留，像在忍耐某种不能说出口的情绪。" },
+              { id: "window-view", label: "书房窗景", x: 74, y: 35, required: true, description: "从花园可望见书房窗户，但雨夜的能见度并不可靠。" }
+            ]
+          }
+        },
+        {
+          id: "chapter-05", title: "第5章：侦探出场", sceneClass: "study",
+          story: "隐居乡间的赫尔克里·波洛被卷入案件。他不像普通警察那样只看脚印、门闩和时间表，也不轻易被最响亮的谎言吸引。他观察每个人说话的停顿，留意句子中被绕开的名字，甚至在一杯茶冷却前判断某人是否真正害怕。波洛的到来没有让庄园变得明亮，却让黑暗开始呈现出秩序。",
+          unlockPeople: ["poirot"], storyClues: [], testimonies: [],
+          suspectDelta: { doctor: 0, parker: -8, flora: 0, blunt: 2, caroline: 0 },
+          poirotNote: "真正重要的，不是他说了什么，而是他没有说什么。",
+          investigationScene: {
+            title: "波洛临时调查桌",
+            hotspots: [
+              { id: "timeline", label: "时间线", x: 30, y: 55, required: true, description: "波洛把所有时间点排开，像把怀表拆成齿轮。" },
+              { id: "pins", label: "证据图钉", x: 55, y: 45, required: true, description: "图钉之间的线并不总是指向事实，有时只指向人们希望你相信的方向。" },
+              { id: "tea", label: "冷茶", x: 74, y: 68, description: "波洛没有喝完茶。他似乎在等某个人把话说得太完整。" }
+            ]
+          },
+          choices: [
+            { text: "向波洛说明时间线", feedback: "波洛轻轻点头：人们常把最危险的事放在最平常的时间里。" },
+            { text: "展示目前线索", feedback: "线索不是越多越好，重要的是它们为何被你以这种顺序看见。" },
+            { text: "询问谁最可疑", feedback: "波洛没有回答姓名，只说：过分自然的位置，最需要被重新审视。" }
+          ],
+          deductionQuestion: { question: "目前最值得怀疑的人是谁？", options: ["parker", "flora", "blunt", "doctor"], saveAs: "chapter05Suspicion" }
+        },
+        {
+          id: "chapter-06", title: "第6章：管家的过去", sceneClass: "study",
+          story: "帕克的过去被揭开。他确实有盗窃前科，也确实在案发夜表现古怪。可当他的谎言被剥开，里面露出的不是杀意，而是低微又狼狈的自保。他害怕旧事被翻出，害怕体面的制服遮不住过去的污迹。调查者暂时放下这条线，却因此更清楚地意识到：庄园里每个人都有秘密，只有少数秘密与死亡真正相连。",
+          unlockPeople: [], storyClues: [], testimonies: [],
+          suspectDelta: { doctor: 1, parker: -34, flora: 0, blunt: 0, caroline: 0 },
+          poirotNote: "一个人有污点，并不代表他的手上有血。",
+          investigationScene: {
+            title: "管家休息室",
+            hotspots: [
+              { id: "ledger", label: "旧账册", x: 34, y: 46, required: true, description: "账册里夹着旧雇主的评价，帕克的过去并不体面。", unlockClues: ["clue-parker-theft"] },
+              { id: "uniform", label: "制服", x: 58, y: 52, description: "制服熨得笔挺，像帕克努力维持的尊严。" },
+              { id: "keyring", label: "钥匙圈", x: 75, y: 36, required: true, description: "钥匙数量与职责相符，暂时看不出额外通道。" }
+            ]
+          }
+        },
+        {
+          id: "chapter-07", title: "第7章：弗洛拉的坦白", sceneClass: "letter",
+          story: "弗洛拉终于承认自己说了谎。那不是精心筹划的谋杀伪证，而是羞耻与恐惧逼出的短促谎言。她隐瞒的事与偷窃有关，与死亡无关。一个醒目的嫌疑人被洗清，房间里的空气却没有因此松动。相反，真正的黑暗像退潮后的礁石露出更尖锐的边缘：如果这些显眼的谎言都不是答案，那么被忽视的那一个在哪里？",
+          unlockPeople: [], storyClues: ["clue-flora-theft"], testimonies: [],
+          suspectDelta: { doctor: 0, parker: 0, flora: -48, blunt: 1, caroline: 0 },
+          poirotNote: "当一个谎言被解释，剩下的沉默反而更响。",
+          investigationScene: {
+            title: "弗洛拉的房间",
+            hotspots: [
+              { id: "jewel", label: "首饰盒", x: 42, y: 58, required: true, description: "盒内物件的位置暴露了她真正想遮掩的羞耻。" },
+              { id: "mirror", label: "镜前", x: 66, y: 42, description: "镜子里的人比证词更疲惫。" },
+              { id: "handkerchief", label: "手帕", x: 30, y: 72, required: true, description: "手帕被揉得很皱。她怕的不是审判，而是体面碎裂。" }
+            ]
+          }
+        },
+        {
+          id: "chapter-08", title: "第8章：窗边的人影", sceneClass: "window",
+          story: "有人声称案发时书房内传出两人交谈声，另有人提到窗边曾出现神秘身影。雨夜、灯光、玻璃上的水痕，共同把庄园变成一座舞台。那些线索看似指向外来者，像一只湿漉漉的手从窗外伸进故事里；可波洛并未立刻追逐它。越是醒目的痕迹，越要问它为何刚好被人看见。",
+          unlockPeople: [], storyClues: [], testimonies: ["test-witness-voice"],
+          suspectDelta: { doctor: 1, parker: 2, flora: 0, blunt: 18, caroline: 0 },
+          poirotNote: "当所有人都看向窗外时，也许真相正坐在屋内。",
+          investigationScene: {
+            title: "书房窗外与走廊",
+            hotspots: [
+              { id: "corridor", label: "走廊声响", x: 28, y: 48, required: true, description: "走廊里确实有人听见书房传来交谈声，但声音并不等于人物。", unlockClues: ["clue-voice"] },
+              { id: "window", label: "窗边人影", x: 72, y: 42, required: true, description: "窗边轮廓像刻意给人看的黑影。", unlockClues: ["clue-window-shadow"] },
+              { id: "mud", label: "泥土", x: 66, y: 78, description: "泥土被雨水扰乱，痕迹不够诚实。" },
+              { id: "curtain", label: "窗帘", x: 82, y: 30, description: "窗帘半垂，足以制造一种恰到好处的遮挡。" }
+            ]
+          },
+          deductionQuestion: { question: "窗边人影说明了什么？", options: ["可能有外来者", "可能是误导舞台", "说明书房窗户一定打开过"], saveAs: "windowMeaning" }
+        },
+        {
+          id: "chapter-09", title: "第9章：被毁掉的信", sceneClass: "letter",
+          story: "那封最关键的信件并未完整保存。被毁掉的部分，恰好可能写着勒索者的名字。纸张缺口像一张被迫闭上的嘴，让所有推理都围着沉默打转。波洛意识到，凶手不仅夺走了罗杰的生命，还操控了信息进入众人视野的方式。真正危险的人，未必制造最多混乱，而是能决定哪些事实被留下。",
+          unlockPeople: [], storyClues: ["clue-extortion-link"], testimonies: [],
+          suspectDelta: { doctor: 2, parker: 0, flora: 0, blunt: 4, caroline: 0 },
+          poirotNote: "被毁掉的文字，有时比留下的文字更诚实。",
+          investigationScene: {
+            title: "残信与壁炉",
+            hotspots: [
+              { id: "ashes", label: "壁炉灰烬", x: 70, y: 58, required: true, description: "灰烬里有纸片残边，最关键的文字已经不在。", unlockClues: ["clue-damaged-letter"] },
+              { id: "envelope", label: "信封", x: 42, y: 46, required: true, description: "信封保存得比内容完整，像有人只关心抹掉某一段。" },
+              { id: "knife", label: "裁纸刀", x: 54, y: 68, description: "裁纸刀锋利，却不一定和死亡直接相关。" }
+            ]
+          }
+        },
+        {
+          id: "chapter-10", title: "第10章：谎言的秩序", sceneClass: "study",
+          story: "波洛开始重新排列所有证词。每个人都说过谎，但不是每个谎言都通向谋杀。帕克的旧污点、弗洛拉的羞耻、窗边的人影、书房的声音，像一组被故意打乱的牌。真正的问题不再是某句话是否错误，而是谁的讲述被所有人默认放在安全位置。沉默固然可疑，过分顺畅的记录也同样值得停笔。",
+          unlockPeople: [], storyClues: [], testimonies: [],
+          suspectDelta: { doctor: 1, parker: -2, flora: -2, blunt: -4, caroline: 0 },
+          poirotNote: "当记录太平滑，侦探要寻找那些没有被写下来的齿痕。",
+          investigationScene: {
+            title: "证词重排桌",
+            hotspots: [
+              { id: "cards", label: "证词卡", x: 35, y: 56, required: true, description: "每张证词都能解释一部分事实，也能遮住另一部分事实。" },
+              { id: "blank", label: "空白处", x: 62, y: 45, required: true, description: "空白不是没有内容，而是内容被安排到你不会追问的位置。", unlockClues: ["clue-narrative-gap"] },
+              { id: "thread", label: "红线", x: 76, y: 66, description: "红线连接得越漂亮，越要怀疑它是否被人替你拉好。" }
+            ]
+          },
+          choices: [
+            { text: "重新审视时间线", feedback: "不要只看谁出现了，也要看谁能让某段行动显得从未发生。" },
+            { text: "重新审视书房声音", feedback: "声音证明有人听见了什么，却不一定证明声音来自你以为的位置。" },
+            { text: "重新审视叙述记录", feedback: "记录越平整，越要寻找被略过的缝隙。" }
+          ],
+          deductionQuestion: { question: "哪一类信息最不可靠？", options: ["过分完整的记录", "被多人重复的流言", "看似醒目的现场痕迹"], saveAs: "unreliableInfo" }
+        },
+        {
+          id: "chapter-11", title: "第11章：最后的档案", sceneClass: "letter",
+          story: "外围嫌疑人逐渐被排除。案件不再是“谁有嫌疑”，而是“谁拥有讲述真相的权力”。线索档案馆全部开放，所有纸页都摊在你的面前：密室、信件、声音、窗影、谎言与被解释过的羞耻。雨仍在下，庄园却安静得像等待判决。现在，请回看所有线索，带着最后一个问题进入终局：谁最有能力让你相信他只是旁观者？",
+          unlockPeople: [], storyClues: [], unlockAllClues: true, testimonies: [],
+          suspectDelta: { doctor: 0, parker: -2, flora: -2, blunt: -4, caroline: 0 },
+          poirotNote: "真相有时不是藏在远处，而是坐在讲述故事的位置。",
+          investigationScene: {
+            title: "最后的档案桌",
+            hotspots: [
+              { id: "archive", label: "全部档案", x: 35, y: 56, required: true, description: "所有线索都已摊开。它们彼此争论，却都指向一个问题：谁控制了讲述顺序？" },
+              { id: "chair", label: "空椅子", x: 62, y: 45, required: true, description: "空椅子并不代表缺席。有些人一直在场，只是站在记录者的位置。" },
+              { id: "lamp", label: "油灯", x: 78, y: 35, description: "灯光照亮纸面，也制造阴影。" }
+            ]
+          },
+          deductionQuestion: { question: "你是否愿意重新审视叙述者本人？", options: ["愿意", "仍优先怀疑外围人物", "需要更多证据"], saveAs: "reviewNarrator" }
+        }
+      ],
+      finalReveal: {
+        culprit: "doctor",
+        correct: "你识破了讲述者的谎言。",
+        wrong: "你的推理偏离了真相。正确答案已经揭开。",
+        sections: [
+          ["勒索动机", "谢泼德医生长期勒索弗拉尔斯太太。弗拉尔斯太太死后，罗杰即将从信中得知勒索者身份，因此医生必须灭口。"],
+          ["作案过程", "案发当晚，医生利用自己被信任的身份进入书房，在关键时刻杀害罗杰，并处理信件内容，让最危险的名字从纸页上消失。"],
+          ["密室与声音", "所谓密室和书房内的交谈声，是被精心制造出来的假象，用来误导调查方向，使众人相信罗杰在某个时间点仍与他人对话。"],
+          ["叙述者诡计", "玩家此前看到的一切，都来自谢泼德医生的叙述。他没有完全撒谎，而是选择性省略了关键行动。最危险的嫌疑人，一直站在讲故事的位置上。"],
+          ["侦探总结", "波洛指出：真正值得怀疑的，不只是证词中的矛盾，还有叙述本身的空白。当记录者决定删去什么，真相便会暂时失去声音。"]
+        ]
+      }
+    };
+
+    const DEFAULT_STATE = () => ({
+      started: false,
+      currentChapter: -1,
+      investigated: {},
+      discoveredClues: [],
+      unlockedPeople: [],
+      unlockedTestimonies: [],
+      testimonyStatus: {},
+      suspectScore: { ...CASE_DATA.suspectBase },
+      board: [],
+      selectedBoard: [],
+      links: [],
+      playerDeductions: [],
+      finalOpen: false,
+      finalSubmitted: false,
+      finalChoice: null
+    });
+
+    let gameState = loadState();
+    const $ = (id) => document.getElementById(id);
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(CASE_DATA.storageKey);
+        return raw ? { ...DEFAULT_STATE(), ...JSON.parse(raw) } : DEFAULT_STATE();
+      } catch {
+        return DEFAULT_STATE();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(CASE_DATA.storageKey, JSON.stringify(gameState));
+      $("saveStatus").textContent = "本地存档：已保存";
+      clearTimeout(saveState.timer);
+      saveState.timer = setTimeout(() => $("saveStatus").textContent = "本地存档：自动同步", 1600);
+    }
+
+    function chapter() {
+      return CASE_DATA.chapters[gameState.currentChapter] || null;
+    }
+    function person(id) { return CASE_DATA.people.find(item => item.id === id); }
+    function clue(id) { return CASE_DATA.clues.find(item => item.id === id); }
+    function testimony(id) { return CASE_DATA.testimonies.find(item => item.id === id); }
+    function has(arr, id) { return arr.includes(id); }
+    function addUnique(arr, id) { if (!arr.includes(id)) arr.push(id); }
+
+    function startGame() {
+      if (!gameState.started) {
+        gameState = DEFAULT_STATE();
+        gameState.started = true;
+        gameState.currentChapter = 0;
+        enterChapter(CASE_DATA.chapters[0]);
+        toast("调查开启：序章已解锁。");
+      }
+      render();
+      saveState();
+      $("game").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function enterChapter(ch) {
+      ch.unlockPeople.forEach(id => addUnique(gameState.unlockedPeople, id));
+      ch.storyClues.forEach(id => discoverClue(id, false));
+      if (ch.unlockAllClues) CASE_DATA.clues.forEach(item => discoverClue(item.id, false));
+      ch.testimonies.forEach(id => addUnique(gameState.unlockedTestimonies, id));
+      applySuspectDelta(ch.suspectDelta);
+      refreshTestimonyStatuses();
+    }
+
+    function applySuspectDelta(delta = {}) {
+      Object.entries(delta).forEach(([id, value]) => {
+        const next = (gameState.suspectScore[id] || 0) + value;
+        gameState.suspectScore[id] = Math.max(0, Math.min(95, next));
+      });
+      if (!gameState.finalSubmitted) gameState.suspectScore.doctor = Math.min(gameState.suspectScore.doctor, 18);
+    }
+
+    function discoverClue(id, notify = true) {
+      if (!has(gameState.discoveredClues, id)) {
+        addUnique(gameState.discoveredClues, id);
+        if (notify) toast(`发现线索：${clue(id).title}`);
+      }
+      refreshTestimonyStatuses();
+    }
+
+    function refreshTestimonyStatuses() {
+      CASE_DATA.testimonies.forEach(item => {
+        const hasContradiction = item.contradictionWith.some(id => has(gameState.discoveredClues, id));
+        if (hasContradiction) gameState.testimonyStatus[item.id] = item.afterRevealStatus;
+        else if (!gameState.testimonyStatus[item.id]) gameState.testimonyStatus[item.id] = statusLabel(item.status);
+      });
+    }
+
+    function statusLabel(status) {
+      return {
+        unverified: "未验证",
+        credible: "可信",
+        doubtful: "存疑",
+        false: "已推翻",
+        hidden: "隐瞒部分事实"
+      }[status] || status;
+    }
+
+    function clickHotspot(hotspotId) {
+      const ch = chapter();
+      if (!ch) return;
+      const spot = ch.investigationScene.hotspots.find(item => item.id === hotspotId);
+      const key = ch.id;
+      if (!gameState.investigated[key]) gameState.investigated[key] = [];
+      addUnique(gameState.investigated[key], spot.id);
+      (spot.unlockClues || []).forEach(id => discoverClue(id));
+      refreshTestimonyStatuses();
+      saveState();
+      render();
+      openModal(`
+        <p class="eyebrow">Investigation Point</p>
+        <h3>${spot.label}</h3>
+        <p>${spot.description}</p>
+        ${(spot.unlockClues || []).length ? `<p><strong>线索更新：</strong>${spot.unlockClues.map(id => clue(id).title).join("、")}</p>` : "<p>没有新增正式线索，但这处细节已记录在调查笔记中。</p>"}
+      `);
+    }
+
+    function requiredDone(ch = chapter()) {
+      if (!ch) return false;
+      const done = gameState.investigated[ch.id] || [];
+      const required = ch.investigationScene.hotspots.filter(item => item.required).map(item => item.id);
+      return required.every(id => done.includes(id));
+    }
+
+    function stageAnswered(ch = chapter()) {
+      if (!ch || !ch.deductionQuestion) return true;
+      return gameState.playerDeductions.some(item => item.saveAs === ch.deductionQuestion.saveAs);
+    }
+
+    function nextChapter() {
+      if (!gameState.started) return startGame();
+      const ch = chapter();
+      if (!requiredDone(ch)) {
+        toast("仍有关键调查点未完成。");
+        return;
+      }
+      if (!stageAnswered(ch)) {
+        openStageDeduction();
+        return;
+      }
+      if (gameState.currentChapter >= CASE_DATA.chapters.length - 1) {
+        gameState.finalOpen = true;
+        saveState();
+        render();
+        $("final").scrollIntoView({ behavior: "smooth" });
+        toast("终局推理页已开放。");
+        return;
+      }
+      gameState.currentChapter += 1;
+      enterChapter(CASE_DATA.chapters[gameState.currentChapter]);
+      saveState();
+      render();
+      $("game").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openStageDeduction() {
+      const ch = chapter();
+      if (!ch?.deductionQuestion) return;
+      const options = ch.deductionQuestion.options.map(option => {
+        const label = person(option)?.name || option;
+        return `<button class="btn" type="button" data-stage-answer="${escapeAttr(option)}">${label}</button>`;
+      }).join("");
+      openModal(`
+        <p class="eyebrow">Stage Deduction</p>
+        <h3>${ch.deductionQuestion.question}</h3>
+        <p>你的判断不会改变主线，但会记录到终局复盘的推理轨迹中。</p>
+        <div class="choice-list">${options}</div>
+      `);
+      document.querySelectorAll("[data-stage-answer]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const answer = btn.dataset.stageAnswer;
+          const label = person(answer)?.name || answer;
+          gameState.playerDeductions = gameState.playerDeductions.filter(item => item.saveAs !== ch.deductionQuestion.saveAs);
+          gameState.playerDeductions.push({ chapter: ch.title, question: ch.deductionQuestion.question, answer: label, saveAs: ch.deductionQuestion.saveAs });
+          closeModal();
+          toast("阶段性推理已记录。");
+          saveState();
+          render();
+        });
+      });
+    }
+
+    function render() {
+      renderStory();
+      renderScene();
+      renderSideTabs();
+      renderPeople();
+      renderClues();
+      renderTestimonies();
+      renderSuspects();
+      renderRelations();
+      renderBoard();
+      renderDeductions();
+      renderFinal();
+      renderStatus();
+    }
+
+    function renderStory() {
+      const ch = chapter();
+      if (!ch) {
+        $("chapterLabel").textContent = "尚未开幕";
+        $("progressText").textContent = "0 / 12";
+        $("progressBar").style.width = "0%";
+        $("chapterTitle").textContent = "等待调查开始";
+        $("chapterStory").textContent = "点击“开始调查”，第一份夜色中的记录将在这里展开。";
+        $("chapterPeople").textContent = "尚未解锁";
+        $("chapterClues").textContent = "尚未发现";
+        $("poirotNote").textContent = "真正重要的，不只是你看见了什么，还有是谁让你看见这些。";
+        return;
+      }
+      $("chapterLabel").textContent = ch.title;
+      $("progressText").textContent = `${gameState.currentChapter + 1} / ${CASE_DATA.chapters.length}`;
+      $("progressBar").style.width = `${Math.round(((gameState.currentChapter + 1) / CASE_DATA.chapters.length) * 100)}%`;
+      $("chapterTitle").textContent = ch.title;
+      $("chapterStory").textContent = ch.story;
+      $("chapterPeople").textContent = ch.unlockPeople.length ? ch.unlockPeople.map(id => person(id).name).join("、") : "本章无新增人物";
+      const clueText = [...ch.storyClues, ...(ch.unlockAllClues ? CASE_DATA.clues.map(item => item.id) : [])].map(id => clue(id).title);
+      $("chapterClues").textContent = clueText.length ? clueText.join("、") : "请通过场景调查或证词矛盾发现";
+      $("poirotNote").textContent = ch.poirotNote;
+      $("deductionPromptBtn").hidden = !ch.deductionQuestion || stageAnswered(ch);
+    }
+
+    function renderScene() {
+      const ch = chapter();
+      const visual = $("sceneVisual");
+      visual.innerHTML = "";
+      if (!ch) {
+        $("sceneTitle").textContent = "调查场景未开启";
+        $("sceneProgress").textContent = "关键调查点：0 / 0";
+        $("nextBtn").textContent = "开始调查";
+        return;
+      }
+      $("sceneTitle").textContent = ch.investigationScene.title;
+      visual.className = `scene-visual ${ch.sceneClass}`;
+      const done = gameState.investigated[ch.id] || [];
+      const required = ch.investigationScene.hotspots.filter(item => item.required);
+      ch.investigationScene.hotspots.forEach(spot => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `hotspot ${spot.required ? "required" : ""} ${done.includes(spot.id) ? "done" : ""}`;
+        btn.style.setProperty("--x", spot.x);
+        btn.style.setProperty("--y", spot.y);
+        btn.title = spot.label;
+        btn.textContent = done.includes(spot.id) ? "查" : "?";
+        btn.addEventListener("click", () => clickHotspot(spot.id));
+        visual.appendChild(btn);
+      });
+      const requiredDoneCount = required.filter(item => done.includes(item.id)).length;
+      $("sceneProgress").textContent = `关键调查点：${requiredDoneCount} / ${required.length}`;
+      $("nextBtn").textContent = gameState.currentChapter >= CASE_DATA.chapters.length - 1 ? "进入终局推理" : "推进下一章";
+      $("nextBtn").disabled = !requiredDone(ch);
+    }
+
+    function renderSideTabs() {
+      const tabs = [
+        ["people", "人物"],
+        ["clues", "线索"],
+        ["testimonies", "证词"],
+        ["suspects", "嫌疑"],
+        ["relations", "关系"]
+      ];
+      if (!$("sideTabs").children.length) {
+        tabs.forEach(([id, label], index) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `tab-btn ${index === 0 ? "active" : ""}`;
+          btn.textContent = label;
+          btn.dataset.tabId = id;
+          btn.addEventListener("click", () => {
+            activateSideTab(id);
+          });
+          $("sideTabs").appendChild(btn);
+        });
+      }
+    }
+
+    function activateSideTab(id) {
+      document.querySelectorAll(".tab-btn").forEach(item => item.classList.toggle("active", item.dataset.tabId === id));
+      document.querySelectorAll(".side-pane").forEach(item => item.classList.toggle("active", item.id === `pane-${id}`));
+    }
+
+    function handleHomeTarget(target) {
+      if (!gameState.started) startGame();
+      if (["people", "clues", "testimonies", "suspects", "relations"].includes(target)) {
+        activateSideTab(target);
+        $("game").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      if (target === "board") {
+        document.querySelector(".board-card").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      if (target === "casefile") {
+        $("casefilePanel").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    function renderPeople() {
+      const pane = $("pane-people");
+      pane.innerHTML = "";
+      CASE_DATA.people.forEach(item => {
+        const unlocked = has(gameState.unlockedPeople, item.id);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "list-card";
+        card.disabled = !unlocked;
+        card.innerHTML = unlocked ? `
+          <h4>${item.name}</h4><p>${item.role}</p>
+          <div class="chips"><span class="chip">${item.status}</span></div>
+        ` : `<h4>档案未开启</h4><p>将在 ${item.chapter} 解锁。</p>`;
+        if (unlocked) card.addEventListener("click", () => openPerson(item.id));
+        pane.appendChild(card);
+      });
+    }
+
+    function renderClues() {
+      const pane = $("pane-clues");
+      pane.innerHTML = "";
+      CASE_DATA.clues.forEach(item => {
+        const found = has(gameState.discoveredClues, item.id);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "list-card";
+        card.disabled = !found;
+        card.innerHTML = found ? `
+          <h4>${item.title}</h4><p>${item.shortText}</p>
+          <div class="chips">
+            <span class="chip ${item.importance === "critical" ? "critical" : item.importance === "misleading" ? "false" : "pending"}">${importanceText(item.importance)}</span>
+            <span class="chip">${item.type}</span>
+          </div>
+        ` : `<h4>档案未开启</h4><p>${item.chapter} 相关线索，尚未发现。</p>`;
+        if (found) card.addEventListener("click", () => openClue(item.id));
+        pane.appendChild(card);
+      });
+    }
+
+    function importanceText(value) {
+      return { critical: "关键线索", misleading: "误导线索", pending: "待验证线索" }[value] || "已发现";
+    }
+
+    function renderTestimonies() {
+      const pane = $("pane-testimonies");
+      pane.innerHTML = "";
+      CASE_DATA.testimonies.forEach(item => {
+        const unlocked = has(gameState.unlockedTestimonies, item.id);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "list-card";
+        card.disabled = !unlocked;
+        const status = gameState.testimonyStatus[item.id] || statusLabel(item.status);
+        card.innerHTML = unlocked ? `
+          <h4>${person(item.characterId).name}</h4>
+          <p>${item.text}</p>
+          <div class="chips"><span class="chip ${status === "已推翻" ? "false" : status === "存疑" ? "pending" : ""}">${status}</span></div>
+        ` : `<h4>证词未收录</h4><p>继续调查后开放。</p>`;
+        if (unlocked) card.addEventListener("click", () => openTestimony(item.id));
+        pane.appendChild(card);
+      });
+    }
+
+    function renderSuspects() {
+      const pane = $("pane-suspects");
+      pane.innerHTML = `<div class="score-row"></div>`;
+      const row = pane.querySelector(".score-row");
+      Object.entries(gameState.suspectScore).forEach(([id, score]) => {
+        const item = person(id);
+        const div = document.createElement("div");
+        div.className = "score-item";
+        div.innerHTML = `<span><b>${item.name}</b><b>${gameState.finalSubmitted && id === "doctor" ? 98 : score}%</b></span><div class="score-bar"><i style="--score:${gameState.finalSubmitted && id === "doctor" ? 98 : score}%"></i></div>`;
+        row.appendChild(div);
+      });
+    }
+
+    function renderRelations() {
+      const pane = $("pane-relations");
+      const visible = CASE_DATA.relations.filter(rel => rel.unlock === "final" ? gameState.finalSubmitted : gameState.currentChapter >= rel.unlock);
+      const positions = { doctor:[18,28], caroline:[18,72], ferrars:[42,20], roger:[55,48], parker:[78,68], flora:[70,24], blunt:[38,76], poirot:[86,34] };
+      pane.innerHTML = `<div class="relation-net" id="relationNet"></div>`;
+      const net = $("relationNet");
+      visible.forEach(rel => {
+        const [x1,y1] = positions[rel.a], [x2,y2] = positions[rel.b];
+        const dx = x2 - x1, dy = y2 - y1;
+        const w = Math.sqrt(dx*dx + dy*dy);
+        const r = Math.atan2(dy, dx) * 180 / Math.PI;
+        const edge = document.createElement("div");
+        edge.className = "edge";
+        edge.style.setProperty("--x", x1);
+        edge.style.setProperty("--y", y1);
+        edge.style.setProperty("--w", `${w}%`);
+        edge.style.setProperty("--r", `${r}deg`);
+        edge.innerHTML = `<span class="edge-label">${rel.type}</span>`;
+        net.appendChild(edge);
+      });
+      Object.entries(positions).forEach(([id, [x,y]]) => {
+        if (!has(gameState.unlockedPeople, id) && !gameState.finalSubmitted) return;
+        const node = document.createElement("button");
+        node.type = "button";
+        node.className = "node";
+        node.style.setProperty("--x", x);
+        node.style.setProperty("--y", y);
+        node.textContent = person(id).name.slice(0,1);
+        node.title = person(id).name;
+        node.addEventListener("click", () => openPerson(id));
+        net.appendChild(node);
+      });
+    }
+
+    function renderBoard() {
+      const box = $("boardItems");
+      box.innerHTML = "";
+      if (!gameState.board.length) {
+        $("boardHint").textContent = "从人物、线索或证词详情中点击“加入推理板”。";
+      } else {
+        $("boardHint").textContent = "点击两张推理板卡片，再选择关系类型保存关联。";
+      }
+      gameState.board.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `board-item ${gameState.selectedBoard.includes(item.key) ? "selected" : ""}`;
+        btn.innerHTML = `<strong>${item.title}</strong><small>${item.type}</small>`;
+        btn.addEventListener("click", () => toggleBoardSelection(item.key));
+        box.appendChild(btn);
+      });
+      const selected = gameState.selectedBoard.map(key => gameState.board.find(item => item.key === key)?.title).filter(Boolean);
+      $("selectedCardsText").textContent = selected.length ? selected.join(" + ") : "尚未选择两张卡片";
+      $("createLinkBtn").disabled = selected.length !== 2;
+      $("reasoningRecords").innerHTML = gameState.links.length ? gameState.links.map(link => `<div class="record">${link.a} 与 ${link.b}<br><strong>${link.type}</strong></div>`).join("") : `<div class="record">尚未建立关联。</div>`;
+    }
+
+    function renderDeductions() {
+      $("deductionTrail").innerHTML = gameState.playerDeductions.length ? gameState.playerDeductions.map(item => `<div class="record"><strong>${item.chapter}</strong><br>${item.question}<br>你的判断：${item.answer}</div>`).join("") : `<div class="record">阶段性推理尚未记录。</div>`;
+    }
+
+    function renderFinal() {
+      $("finalLock").hidden = gameState.finalOpen;
+      $("finalForm").hidden = !gameState.finalOpen || gameState.finalSubmitted;
+      if (!$("finalSuspects").children.length) {
+        CASE_DATA.people.filter(item => !["roger", "ferrars", "poirot"].includes(item.id)).forEach(item => {
+          const label = document.createElement("label");
+          label.className = "suspect-option";
+          label.innerHTML = `<input type="radio" name="culprit" value="${item.id}" required><span><strong>${item.name}</strong><br><small>${item.role}</small></span>`;
+          $("finalSuspects").appendChild(label);
+        });
+      }
+      $("truthPanel").hidden = !gameState.finalSubmitted;
+    }
+
+    function renderStatus() {
+      const status = gameState.finalSubmitted ? "真相揭晓" : gameState.finalOpen ? "接近真相" : gameState.started ? "调查中" : "未开始";
+      $("caseStatus").textContent = `案件状态：${status}`;
+    }
+
+    function openPerson(id) {
+      const item = person(id);
+      const final = gameState.finalSubmitted && item.final ? `<p><strong>终局补充：</strong>${item.final}</p>` : "";
+      openModal(`
+        <p class="eyebrow">Character File</p>
+        <h3>${item.name}</h3>
+        <p><strong>身份：</strong>${item.role}</p>
+        <p><strong>首次登场：</strong>${item.chapter}</p>
+        <p><strong>表面信息：</strong>${item.public}</p>
+        <p><strong>可疑点：</strong>${item.suspicion}</p>
+        <p><strong>当前状态：</strong>${item.status}</p>
+        ${final}
+        <div class="modal-actions">
+          <button class="btn" type="button" data-board="person:${id}:${escapeAttr(item.name)}">加入推理板</button>
+          <button class="btn btn-primary" type="button" data-close>关闭</button>
+        </div>
+      `);
+    }
+
+    function openClue(id) {
+      const item = clue(id);
+      openModal(`
+        <p class="eyebrow">Clue Archive</p>
+        <h3>${item.title}</h3>
+        <p><strong>摘要：</strong>${item.shortText}</p>
+        <p><strong>详情：</strong>${item.detail}</p>
+        <p><strong>来源：</strong>${item.source}</p>
+        <p><strong>章节：</strong>${item.chapter}</p>
+        <div class="chips"><span class="chip ${item.importance === "critical" ? "critical" : item.importance === "misleading" ? "false" : "pending"}">${importanceText(item.importance)}</span><span class="chip">${item.type}</span></div>
+        <div class="modal-actions">
+          <button class="btn" type="button" data-board="clue:${id}:${escapeAttr(item.title)}">加入推理板</button>
+          <button class="btn btn-primary" type="button" data-close>关闭</button>
+        </div>
+      `);
+    }
+
+    function openTestimony(id) {
+      const item = testimony(id);
+      const status = gameState.testimonyStatus[id] || statusLabel(item.status);
+      const contradictions = item.contradictionWith.filter(cid => has(gameState.discoveredClues, cid)).map(cid => clue(cid).title);
+      openModal(`
+        <p class="eyebrow">Testimony File</p>
+        <h3>${person(item.characterId).name}</h3>
+        <p><strong>来源章节：</strong>${item.chapter}</p>
+        <p><strong>证词内容：</strong>${item.text}</p>
+        <p><strong>当前状态：</strong>${status}</p>
+        <p><strong>矛盾线索：</strong>${contradictions.length ? contradictions.join("、") : "尚未发现明确矛盾。"}</p>
+        ${contradictions.length ? `<p><strong>更新提示：</strong>${item.revealText}</p>` : ""}
+        <div class="modal-actions">
+          <button class="btn" type="button" data-board="testimony:${id}:${escapeAttr(person(item.characterId).name + '证词')}">加入推理板</button>
+          <button class="btn btn-primary" type="button" data-close>关闭</button>
+        </div>
+      `);
+    }
+
+    function openModal(html) {
+      const hasActions = html.includes("modal-actions");
+      $("modal").innerHTML = `<article class="modal-card">${html}${hasActions ? "" : `<div class="modal-actions"><button class="btn btn-primary" type="button" data-close>关闭</button></div>`}</article>`;
+      $("modal").hidden = false;
+      $("modal").querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", closeModal));
+      $("modal").querySelectorAll("[data-board]").forEach(btn => btn.addEventListener("click", () => {
+        const [type, id, title] = btn.dataset.board.split(":");
+        addToBoard(type, id, title);
+      }));
+    }
+
+    function closeModal() {
+      $("modal").hidden = true;
+      $("modal").innerHTML = "";
+    }
+
+    function addToBoard(type, id, title) {
+      const key = `${type}:${id}`;
+      if (!gameState.board.some(item => item.key === key)) {
+        gameState.board.push({ key, type, id, title });
+        toast(`已加入推理板：${title}`);
+      } else {
+        toast("这张卡片已在推理板中。");
+      }
+      saveState();
+      renderBoard();
+    }
+
+    function toggleBoardSelection(key) {
+      if (gameState.selectedBoard.includes(key)) {
+        gameState.selectedBoard = gameState.selectedBoard.filter(item => item !== key);
+      } else {
+        if (gameState.selectedBoard.length >= 2) gameState.selectedBoard.shift();
+        gameState.selectedBoard.push(key);
+      }
+      saveState();
+      renderBoard();
+    }
+
+    function createLink() {
+      if (gameState.selectedBoard.length !== 2) return;
+      const [aKey, bKey] = gameState.selectedBoard;
+      const a = gameState.board.find(item => item.key === aKey);
+      const b = gameState.board.find(item => item.key === bKey);
+      gameState.links.push({ a: a.title, b: b.title, type: $("relationType").value });
+      gameState.selectedBoard = [];
+      toast("推理关联已保存。");
+      saveState();
+      renderBoard();
+    }
+
+    function submitFinal(event) {
+      event.preventDefault();
+      const choice = new FormData(event.currentTarget).get("culprit");
+      if (!choice) return;
+      gameState.finalSubmitted = true;
+      gameState.finalChoice = choice;
+      gameState.suspectScore.doctor = 98;
+      saveState();
+      const correct = choice === CASE_DATA.finalReveal.culprit;
+      $("finalForm").hidden = true;
+      $("truthPanel").hidden = false;
+      $("truthPanel").className = "truth-panel";
+      $("truthPanel").innerHTML = `
+        <div class="result-banner ${correct ? "" : "wrong"}">${correct ? CASE_DATA.finalReveal.correct : CASE_DATA.finalReveal.wrong}</div>
+        <h3>真凶：詹姆斯·谢泼德医生</h3>
+        <div class="recap-grid">
+          ${CASE_DATA.finalReveal.sections.map(([title, text]) => `<section class="recap"><h4>${title}</h4><p>${text}</p></section>`).join("")}
+          <section class="recap"><h4>你的推理轨迹</h4><p>${gameState.playerDeductions.length ? gameState.playerDeductions.map(item => `${item.chapter}：${item.answer}`).join("；") : "你没有留下阶段性推理记录。"}</p></section>
+        </div>
+      `;
+      render();
+      $("truthPanel").hidden = false;
+      $("truthPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function toast(message) {
+      $("toast").textContent = message;
+      $("toast").hidden = false;
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(() => $("toast").hidden = true, 2600);
+    }
+
+    function restart() {
+      localStorage.removeItem(CASE_DATA.storageKey);
+      gameState = DEFAULT_STATE();
+      $("truthPanel").hidden = true;
+      $("truthPanel").innerHTML = "";
+      document.querySelectorAll("input[name='culprit']").forEach(input => input.checked = false);
+      render();
+      saveState();
+      toast("调查已重置。");
+      $("home").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function bindPosterHotspots() {
+      document.querySelector(".start-hotspot").addEventListener("click", startGame);
+      document.querySelector(".character-hotspot").addEventListener("click", () => handleHomeTarget("people"));
+      document.querySelector(".clue-hotspot").addEventListener("click", () => handleHomeTarget("clues"));
+      document.querySelector(".testimony-hotspot").addEventListener("click", () => handleHomeTarget("testimonies"));
+      document.querySelector(".board-hotspot").addEventListener("click", () => handleHomeTarget("board"));
+      document.querySelector(".relationship-hotspot").addEventListener("click", () => handleHomeTarget("relations"));
+      document.querySelector(".casefile-hotspot").addEventListener("click", () => handleHomeTarget("casefile"));
+    }
+
+    function escapeAttr(value) {
+      return String(value).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    }
+
+    bindPosterHotspots();
+    $("nextBtn").addEventListener("click", nextChapter);
+    $("deductionPromptBtn").addEventListener("click", openStageDeduction);
+    $("createLinkBtn").addEventListener("click", createLink);
+    $("finalForm").addEventListener("submit", submitFinal);
+    $("restartFooterBtn").addEventListener("click", restart);
+    $("modal").addEventListener("click", event => { if (event.target.id === "modal") closeModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && !$("modal").hidden) closeModal(); });
+
+    render();
+  </script>
+</body>
+</html>
