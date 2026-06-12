@@ -1157,6 +1157,28 @@
     .list-card:disabled { cursor: not-allowed; opacity: .48; filter: grayscale(1); }
     .list-card h4 { margin: 0 0 5px; color: #f0d9a7; }
     .list-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .character-card {
+      position: relative;
+    }
+    .character-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .character-info {
+      min-width: 0;
+    }
+    .character-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      object-position: center top;
+      flex-shrink: 0;
+      border: 1px solid rgba(210, 170, 95, 0.45);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.35);
+    }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .chip {
       display: inline-flex;
@@ -1191,7 +1213,7 @@
     }
 
     .relation-net {
-      min-height: 310px;
+      min-height: 560px;
       position: relative;
       overflow: hidden;
       border: 1px solid rgba(182,138,76,.18);
@@ -1200,41 +1222,61 @@
         radial-gradient(circle at 50% 50%, rgba(182,138,76,.1), transparent 12rem),
         rgba(0,0,0,.18);
     }
-    .node {
+    .relationship-node {
       position: absolute;
       left: calc(var(--x) * 1%);
       top: calc(var(--y) * 1%);
       transform: translate(-50%, -50%);
-      width: 54px;
-      height: 54px;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(182,138,76,.34);
-      border-radius: 50%;
-      color: var(--gold);
-      background: rgba(12,8,6,.88);
-      font-family: var(--serif);
-      box-shadow: 0 12px 30px rgba(0,0,0,.34);
+      z-index: 2;
+      width: 112px;
+      padding: 0;
+      border: 0;
+      color: #f5e4b7;
+      text-align: center;
+      background: transparent;
+      font-size: 15px;
+      line-height: 1.25;
     }
-    .edge {
+    .relationship-avatar {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 50%;
+      border: 1px solid rgba(210, 170, 95, 0.65);
+      box-shadow: 0 0 18px rgba(0,0,0,0.45);
+      display: block;
+      margin: 0 auto 8px;
+    }
+    .relationship-name {
+      font-weight: 700;
+      word-break: keep-all;
+      text-shadow: 0 2px 8px rgba(0,0,0,.72);
+    }
+    .relationship-lines {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .relationship-lines line {
+      stroke: rgba(210,170,95,.45);
+      stroke-width: .35;
+    }
+    .relationship-label {
       position: absolute;
       left: calc(var(--x) * 1%);
       top: calc(var(--y) * 1%);
-      width: var(--w);
-      transform: rotate(var(--r));
-      transform-origin: left center;
-      border-top: 1px solid rgba(182,138,76,.32);
-    }
-    .edge-label {
-      position: absolute;
-      left: 50%;
-      top: -13px;
-      transform: translateX(-50%);
-      padding: 1px 6px;
+      z-index: 3;
+      transform: translate(-50%, -50%);
+      padding: 4px 8px;
       border-radius: 999px;
-      color: var(--paper);
-      background: rgba(7,4,3,.84);
-      font-size: .72rem;
+      color: #d8b86a;
+      background: rgba(24,12,8,.88);
+      border: 1px solid rgba(210,170,95,.45);
+      font-size: 12px;
       white-space: nowrap;
     }
 
@@ -1348,6 +1390,41 @@
     }
     .modal-card h3 { margin: 0 0 12px; color: #f0d9a7; font-size: 2rem; }
     .modal-card p { color: var(--muted); }
+    .character-profile {
+      position: relative;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+    .character-profile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(8, 3, 2, 0.72) 0%,
+          rgba(8, 3, 2, 0.48) 28%,
+          rgba(8, 3, 2, 0.12) 52%,
+          rgba(8, 3, 2, 0) 72%,
+          rgba(8, 3, 2, 0) 100%
+        );
+    }
+    .character-profile > * {
+      position: relative;
+      z-index: 1;
+    }
+    .sheppard-profile-bg { background-image: url("assets/images/characters/sheppard-half.jpg"); }
+    .caroline-profile-bg { background-image: url("assets/images/characters/caroline-half.jpg"); }
+    .mrs-ferrars-profile-bg { background-image: url("assets/images/characters/mrs-ferrars-half.jpg"); }
+    .roger-ackroyd-profile-bg { background-image: url("assets/images/characters/roger-ackroyd-half.jpg"); }
+    .parker-profile-bg { background-image: url("assets/images/characters/parker-half.jpg"); }
+    .flora-profile-bg { background-image: url("assets/images/characters/flora-half.jpg"); }
+    .major-blunt-profile-bg { background-image: url("assets/images/characters/major-blunt-half.jpg"); }
+    .poirot-profile-bg { background-image: url("assets/images/characters/poirot-half.jpg"); }
     .investigation-detail-image {
       width: 100%;
       max-width: 100%;
@@ -1544,14 +1621,14 @@
       title: "罗杰疑案：金斯艾伯特的夜晚",
       storageKey: "ackroyd-investigation-game-v1",
       people: [
-        { id: "doctor", name: "詹姆斯·谢泼德医生", chapter: "序章", role: "本村医生、故事叙述者", public: "冷静的村医，以旁观者姿态记录案件。", suspicion: "掌握大量一手信息，但调查早期更像记录者。", status: "持续记录案情。", final: "真正的凶手，利用叙述身份隐藏关键行动。" },
-        { id: "caroline", name: "卡洛琳·谢泼德", chapter: "第1章", role: "医生的姐姐", public: "消息灵通，观察敏锐，常从闲谈中捕捉真相碎片。", suspicion: "她的话未必全准，却经常指出方向。", status: "提供小镇流言。" },
-        { id: "ferrars", name: "弗拉尔斯太太", chapter: "第1章", role: "已故富孀", public: "死亡看似自杀，却牵出长期勒索的阴影。", suspicion: "她不是命案现场的人，却是阴影源头。", status: "已故。" },
-        { id: "roger", name: "罗杰·艾克罗伊德", chapter: "第2章", role: "庄园主人，本案死者", public: "得知某个秘密后极度不安，当晚在书房遇害。", suspicion: "掌握足以改变局面的信息。", status: "遇害。" },
-        { id: "parker", name: "帕克", chapter: "第2章", role: "庄园管家", public: "举止谨慎，有不光彩过去，因此一度成为怀疑对象。", suspicion: "过去污点让他显得可疑。", status: "接受询问。" },
-        { id: "flora", name: "弗洛拉·艾克罗伊德", chapter: "第3章", role: "罗杰的侄女", public: "年轻、焦虑，证词中存在令人不安的矛盾。", suspicion: "关键时间点的说法经不起追问。", status: "嫌疑上升。" },
-        { id: "blunt", name: "布伦特少校", chapter: "第4章", role: "罗杰好友，退伍军人", public: "沉稳自持，案发当晚留宿庄园。", suspicion: "身处庄园，但暂未发现直接疑点。", status: "纳入调查范围。" },
-        { id: "poirot", name: "赫尔克里·波洛", chapter: "第5章", role: "隐居乡间的名侦探", public: "外表悠闲，实则极擅长从细节中发现谎言。", suspicion: "不是嫌疑人，而是推动真相显形的人。", status: "接手调查。" }
+        { id: "doctor", name: "詹姆斯·谢泼德医生", chapter: "序章", role: "本村医生、故事叙述者", public: "冷静的村医，以旁观者姿态记录案件。", suspicion: "掌握大量一手信息，但调查早期更像记录者。", status: "持续记录案情。", avatar: "assets/images/characters/sheppard.jpg", final: "真正的凶手，利用叙述身份隐藏关键行动。" },
+        { id: "caroline", name: "卡洛琳·谢泼德", chapter: "第1章", role: "医生的姐姐", public: "消息灵通，观察敏锐，常从闲谈中捕捉真相碎片。", suspicion: "她的话未必全准，却经常指出方向。", status: "提供小镇流言。", avatar: "assets/images/characters/caroline.jpg" },
+        { id: "ferrars", name: "弗拉尔斯太太", chapter: "第1章", role: "已故富孀", public: "死亡看似自杀，却牵出长期勒索的阴影。", suspicion: "她不是命案现场的人，却是阴影源头。", status: "已故。", avatar: "assets/images/characters/mrs-ferrars.jpg" },
+        { id: "roger", name: "罗杰·艾克罗伊德", chapter: "第2章", role: "庄园主人，本案死者", public: "得知某个秘密后极度不安，当晚在书房遇害。", suspicion: "掌握足以改变局面的信息。", status: "遇害。", avatar: "assets/images/characters/roger-ackroyd.jpg" },
+        { id: "parker", name: "帕克", chapter: "第2章", role: "庄园管家", public: "举止谨慎，有不光彩过去，因此一度成为怀疑对象。", suspicion: "过去污点让他显得可疑。", status: "接受询问。", avatar: "assets/images/characters/parker.jpg" },
+        { id: "flora", name: "弗洛拉·艾克罗伊德", chapter: "第3章", role: "罗杰的侄女", public: "年轻、焦虑，证词中存在令人不安的矛盾。", suspicion: "关键时间点的说法经不起追问。", status: "嫌疑上升。", avatar: "assets/images/characters/flora.jpg" },
+        { id: "blunt", name: "布伦特少校", chapter: "第4章", role: "罗杰好友，退伍军人", public: "沉稳自持，案发当晚留宿庄园。", suspicion: "身处庄园，但暂未发现直接疑点。", status: "纳入调查范围。", avatar: "assets/images/characters/major-blunt.jpg" },
+        { id: "poirot", name: "赫尔克里·波洛", chapter: "第5章", role: "隐居乡间的名侦探", public: "外表悠闲，实则极擅长从细节中发现谎言。", suspicion: "不是嫌疑人，而是推动真相显形的人。", status: "接手调查。", avatar: "assets/images/characters/poirot.jpg" }
       ],
       clues: [
         { id: "clue-ferrars-death", title: "弗拉尔斯太太死因存疑", shortText: "她的死亡并不平静。", detail: "表面像私人绝望，但长期勒索的阴影越来越清晰。", source: "剧情自动获得", chapter: "序章", type: "testimony", importance: "pending", spoilerSafe: true },
@@ -2252,10 +2329,16 @@
         const unlocked = has(gameState.unlockedPeople, item.id);
         const card = document.createElement("button");
         card.type = "button";
-        card.className = "list-card";
+        card.className = `list-card ${unlocked ? "character-card" : ""}`;
         card.disabled = !unlocked;
         card.innerHTML = unlocked ? `
-          <h4>${item.name}</h4><p>${item.role}</p>
+          <div class="character-card-header">
+            <div class="character-info">
+              <h4>${item.name}</h4>
+              <p>${item.role}</p>
+            </div>
+            <img class="character-avatar" src="${item.avatar}" alt="${item.name}" onerror="this.hidden=true">
+          </div>
           <div class="chips"><span class="chip">${item.status}</span></div>
         ` : `<h4>档案未开启</h4><p>将在 ${item.chapter} 解锁。</p>`;
         if (unlocked) card.addEventListener("click", () => openPerson(item.id));
@@ -2324,32 +2407,59 @@
     function renderRelations() {
       const pane = $("pane-relations");
       const visible = CASE_DATA.relations.filter(rel => rel.unlock === "final" ? gameState.finalSubmitted : gameState.currentChapter >= rel.unlock);
-      const positions = { doctor:[18,28], caroline:[18,72], ferrars:[42,20], roger:[55,48], parker:[78,68], flora:[70,24], blunt:[38,76], poirot:[86,34] };
-      pane.innerHTML = `<div class="relation-net" id="relationNet"></div>`;
+      const positions = {
+        poirot: [18, 12],
+        doctor: [20, 36],
+        caroline: [20, 72],
+        ferrars: [50, 11],
+        roger: [50, 43],
+        flora: [78, 24],
+        parker: [82, 62],
+        blunt: [50, 78]
+      };
+      const labelPositions = {
+        "doctor-caroline-亲属": [15, 54],
+        "ferrars-roger-恋情": [54, 26],
+        "roger-flora-亲属": [66, 31],
+        "flora-roger-隐瞒": [70, 39],
+        "roger-parker-雇佣": [68, 53],
+        "roger-blunt-朋友": [54, 62],
+        "poirot-doctor-调查": [16, 24],
+        "doctor-ferrars-勒索": [34, 20],
+        "doctor-roger-凶案核心": [34, 42]
+      };
+      pane.innerHTML = `<div class="relation-net" id="relationNet"><svg class="relationship-lines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>`;
       const net = $("relationNet");
+      const lines = net.querySelector(".relationship-lines");
       visible.forEach(rel => {
         const [x1,y1] = positions[rel.a], [x2,y2] = positions[rel.b];
-        const dx = x2 - x1, dy = y2 - y1;
-        const w = Math.sqrt(dx*dx + dy*dy);
-        const r = Math.atan2(dy, dx) * 180 / Math.PI;
-        const edge = document.createElement("div");
-        edge.className = "edge";
-        edge.style.setProperty("--x", x1);
-        edge.style.setProperty("--y", y1);
-        edge.style.setProperty("--w", `${w}%`);
-        edge.style.setProperty("--r", `${r}deg`);
-        edge.innerHTML = `<span class="edge-label">${rel.type}</span>`;
-        net.appendChild(edge);
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", x1);
+        line.setAttribute("y1", y1);
+        line.setAttribute("x2", x2);
+        line.setAttribute("y2", y2);
+        lines.appendChild(line);
+        const [labelX, labelY] = labelPositions[`${rel.a}-${rel.b}-${rel.type}`] || [(x1 + x2) / 2, (y1 + y2) / 2];
+        const label = document.createElement("span");
+        label.className = "relationship-label";
+        label.style.setProperty("--x", labelX);
+        label.style.setProperty("--y", labelY);
+        label.textContent = rel.type;
+        net.appendChild(label);
       });
       Object.entries(positions).forEach(([id, [x,y]]) => {
         if (!has(gameState.unlockedPeople, id) && !gameState.finalSubmitted) return;
         const node = document.createElement("button");
+        const item = person(id);
         node.type = "button";
-        node.className = "node";
+        node.className = "relationship-node";
         node.style.setProperty("--x", x);
         node.style.setProperty("--y", y);
-        node.textContent = person(id).name.slice(0,1);
-        node.title = person(id).name;
+        node.title = item.name;
+        node.innerHTML = `
+          <img class="relationship-avatar" src="${item.avatar}" alt="${item.name}" onerror="this.hidden=true">
+          <div class="relationship-name">${item.name}</div>
+        `;
         node.addEventListener("click", () => openPerson(id));
         net.appendChild(node);
       });
@@ -2403,6 +2513,16 @@
     function openPerson(id) {
       const item = person(id);
       const final = gameState.finalSubmitted && item.final ? `<p><strong>终局补充：</strong>${item.final}</p>` : "";
+      const profileClasses = {
+        doctor: "sheppard-profile-bg",
+        caroline: "caroline-profile-bg",
+        ferrars: "mrs-ferrars-profile-bg",
+        roger: "roger-ackroyd-profile-bg",
+        parker: "parker-profile-bg",
+        flora: "flora-profile-bg",
+        blunt: "major-blunt-profile-bg",
+        poirot: "poirot-profile-bg"
+      };
       openModal(`
         <p class="eyebrow">Character File</p>
         <h3>${item.name}</h3>
@@ -2416,7 +2536,7 @@
           <button class="btn" type="button" data-board="person:${id}:${escapeAttr(item.name)}">加入推理板</button>
           <button class="btn btn-primary" type="button" data-close>关闭</button>
         </div>
-      `);
+      `, `character-file-modal character-profile ${profileClasses[id] || ""}`);
     }
 
     function openClue(id) {
@@ -2455,9 +2575,10 @@
       `);
     }
 
-    function openModal(html) {
+    function openModal(html, extraClass = "") {
       const hasActions = html.includes("modal-actions");
-      $("modal").innerHTML = `<article class="modal-card">${html}${hasActions ? "" : `<div class="modal-actions"><button class="btn btn-primary" type="button" data-close>关闭</button></div>`}</article>`;
+      const modalClass = ["modal-card", extraClass].filter(Boolean).join(" ");
+      $("modal").innerHTML = `<article class="${modalClass}">${html}${hasActions ? "" : `<div class="modal-actions"><button class="btn btn-primary" type="button" data-close>关闭</button></div>`}</article>`;
       $("modal").hidden = false;
       $("modal").querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", closeModal));
       $("modal").querySelectorAll("[data-board]").forEach(btn => btn.addEventListener("click", () => {
