@@ -303,6 +303,240 @@
     }
     .main-stack, .side-stack { display: grid; gap: 18px; }
     .story-card, .scene-card, .side-card, .board-card, .deduction-card { padding: clamp(18px, 3vw, 30px); }
+    .story-card.chapter-00-bg {
+      position: relative;
+      overflow: hidden;
+      background-image: url("assets/images/chapter-00-town-shadow.jpg");
+      background-size: cover;
+      background-position: center center;
+    }
+    .story-card.chapter-00-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(0,0,0,0.12) 35%, rgba(0,0,0,0.26) 100%),
+        linear-gradient(90deg, rgba(10,4,2,0.34), rgba(10,4,2,0.22)),
+        linear-gradient(180deg, rgba(10,4,2,0.26), rgba(10,4,2,0.18));
+      z-index: 0;
+      pointer-events: none;
+    }
+    .story-card.chapter-00-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+    .story-card.chapter-01-bg {
+      position: relative;
+      overflow: hidden;
+      background-image: url("assets/images/chapter-01-caroline-window.jpg");
+      background-size: cover;
+      background-position: center center;
+    }
+    .story-card.chapter-01-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(0,0,0,0.04) 42%, rgba(0,0,0,0.26) 100%),
+        linear-gradient(90deg, rgba(10,4,2,0.42), rgba(10,4,2,0.12)),
+        linear-gradient(180deg, rgba(10,4,2,0.12), rgba(10,4,2,0.34));
+      z-index: 0;
+      pointer-events: none;
+    }
+    .story-card.chapter-01-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+    .story-card.chapter-02-bg {
+      position: relative;
+      overflow: hidden;
+      background-image: url("assets/images/chapter-02-study-death.jpg");
+      background-size: cover;
+      background-position: center center;
+    }
+    .story-card.chapter-02-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(0,0,0,0.12) 35%, rgba(0,0,0,0.05) 100%),
+        linear-gradient(90deg, rgba(10,4,2,0.11), rgba(10,4,2,0.35)),
+        linear-gradient(180deg, rgba(10,4,2,0.38), rgba(10,4,2,0.11));
+      z-index: 0;
+      pointer-events: none;
+    }
+    .story-card.chapter-02-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+    .story-card.chapter-03-bg {
+      position: relative;
+      overflow: hidden;
+      background-color: rgba(8, 5, 4, 0.22);
+      background-image: url("assets/images/chapter-03-flora-testimony.jpg");
+      background-size: cover;
+      background-position: center center;
+      background-blend-mode: soft-light;
+      backdrop-filter: blur(1px);
+    }
+    .story-card.chapter-03-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(0,0,0,0) 60%, rgba(0,0,0,0.008) 100%),
+        linear-gradient(90deg, rgba(10,4,2,0.004), rgba(10,4,2,0.002)),
+        linear-gradient(180deg, rgba(10,4,2,0.004), rgba(10,4,2,0.002));
+      z-index: 0;
+      pointer-events: none;
+    }
+    .story-card.chapter-03-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+    .story-card.chapter-04-bg {
+      position: relative;
+      overflow: hidden;
+      background-image: url("assets/images/chapter-04-blunt-major.jpg");
+      background-size: cover;
+      background-position: center center;
+    }
+    .story-card.chapter-04-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(0,0,0,0.05) 42%, rgba(0,0,0,0.14) 100%),
+        linear-gradient(90deg, rgba(10,4,2,0.14), rgba(10,4,2,0.07)),
+        linear-gradient(180deg, rgba(10,4,2,0.1), rgba(10,4,2,0.06));
+      z-index: 0;
+      pointer-events: none;
+    }
+    .story-card.chapter-04-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+    .story-card.chapter-05-bg {
+      position: relative;
+      overflow: hidden;
+      background-image: url("assets/images/chapter-05-poirot-arrival.jpg");
+      background-size: cover;
+      background-position: center center;
+    }
+    .story-card.chapter-05-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(0,0,0,0.05) 42%, rgba(0,0,0,0.14) 100%),
+        linear-gradient(90deg, rgba(10,4,2,0.14), rgba(10,4,2,0.07)),
+        linear-gradient(180deg, rgba(10,4,2,0.1), rgba(10,4,2,0.06));
+      z-index: 0;
+      pointer-events: none;
+    }
+    .story-card.chapter-05-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+    .story-card.chapter-06-bg {
+      position: relative;
+      overflow: hidden;
+      background-image: url("assets/images/chapter-06-parker-past.jpg");
+      background-size: cover;
+      background-position: center center;
+    }
+    .story-card.chapter-06-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+    .story-card.chapter-07-bg {
+      position: relative;
+      overflow: hidden;
+      background-image: url("assets/images/chapter-07-flora-confession.jpg");
+      background-size: cover;
+      background-position: center center;
+    }
+    .story-card.chapter-07-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(0,0,0,0.02) 45%, rgba(0,0,0,0.08) 100%),
+        linear-gradient(90deg, rgba(10,4,2,0.08), rgba(10,4,2,0.035)),
+        linear-gradient(180deg, rgba(10,4,2,0.055), rgba(10,4,2,0.035));
+      z-index: 0;
+      pointer-events: none;
+    }
+    .story-card.chapter-07-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+    .story-card.chapter-08-bg {
+      position: relative;
+      overflow: hidden;
+      background-image: url("assets/images/chapter-08-window-shadow.jpg");
+      background-size: cover;
+      background-position: center center;
+    }
+    .story-card.chapter-08-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+    .story-card.chapter-09-bg {
+      position: relative;
+      overflow: hidden;
+      background-image: url("assets/images/chapter-09-destroyed-letter.jpg");
+      background-size: cover;
+      background-position: center center;
+    }
+    .story-card.chapter-09-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(0,0,0,0.05) 42%, rgba(0,0,0,0.14) 100%),
+        linear-gradient(90deg, rgba(10,4,2,0.14), rgba(10,4,2,0.07)),
+        linear-gradient(180deg, rgba(10,4,2,0.1), rgba(10,4,2,0.06));
+      z-index: 0;
+      pointer-events: none;
+    }
+    .story-card.chapter-09-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+    .story-card.chapter-10-bg {
+      position: relative;
+      overflow: hidden;
+      background-image: url("assets/images/chapter-10-lies-order.jpg");
+      background-size: cover;
+      background-position: center center;
+    }
+    .story-card.chapter-10-bg > * {
+      position: relative;
+      z-index: 1;
+    }
+    .story-card.chapter-11-bg {
+      position: relative;
+      overflow: hidden;
+      background-image: url("assets/images/chapter-11-final-archive.jpg");
+      background-size: cover;
+      background-position: center center;
+    }
+    .story-card.chapter-11-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(0,0,0,0.12) 35%, rgba(0,0,0,0.26) 100%),
+        linear-gradient(90deg, rgba(10,4,2,0.34), rgba(10,4,2,0.22)),
+        linear-gradient(180deg, rgba(10,4,2,0.26), rgba(10,4,2,0.18));
+      z-index: 0;
+      pointer-events: none;
+    }
+    .story-card.chapter-11-bg > * {
+      position: relative;
+      z-index: 1;
+    }
     .chapter-head {
       display: flex;
       justify-content: space-between;
@@ -384,6 +618,462 @@
       background: linear-gradient(135deg, #d8bd82, #8b6a3e);
       clip-path: polygon(0 0, 100% 5%, 94% 100%, 7% 92%);
     }
+    .scene-visual.chapter-00-scene {
+      background: #050403;
+      box-shadow: none;
+    }
+    .scene-visual.chapter-00-scene::before,
+    .scene-visual.chapter-00-scene::after {
+      display: none;
+    }
+    .scene-visual.chapter-00-scene .scene-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 1;
+    }
+    .scene-visual.chapter-00-scene .hotspot {
+      z-index: 6;
+      min-width: 0;
+      width: 12%;
+      height: 16%;
+      border: none;
+      border-radius: 0;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+      font-size: 0;
+    }
+    .scene-visual.chapter-00-scene .hotspot.done {
+      color: transparent;
+      background: transparent;
+    }
+    .scene-visual.chapter-00-scene .hotspot.required:not(.done)::after {
+      display: none;
+    }
+    .scene-visual.chapter-01-scene {
+      background: #050403;
+      box-shadow: none;
+    }
+    .scene-visual.chapter-01-scene::before,
+    .scene-visual.chapter-01-scene::after {
+      display: none;
+    }
+    .scene-visual.chapter-01-scene .scene-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 1;
+    }
+    .scene-visual.chapter-01-scene .hotspot {
+      z-index: 6;
+      min-width: 0;
+      width: 12%;
+      height: 16%;
+      border: none;
+      border-radius: 0;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+      font-size: 0;
+    }
+    .scene-visual.chapter-01-scene .hotspot.done {
+      color: transparent;
+      background: transparent;
+    }
+    .scene-visual.chapter-01-scene .hotspot.required:not(.done)::after {
+      display: none;
+    }
+    .scene-visual.chapter-02-scene {
+      background: #050403;
+      box-shadow: none;
+    }
+    .scene-visual.chapter-02-scene::before,
+    .scene-visual.chapter-02-scene::after {
+      display: none;
+    }
+    .scene-visual.chapter-02-scene .scene-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 1;
+    }
+    .scene-visual.chapter-02-scene .hotspot {
+      z-index: 6;
+      min-width: 0;
+      width: 12%;
+      height: 16%;
+      border: none;
+      border-radius: 0;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+      font-size: 0;
+    }
+    .scene-visual.chapter-02-scene .hotspot.done {
+      color: transparent;
+      background: transparent;
+    }
+    .scene-visual.chapter-02-scene .hotspot.required:not(.done)::after {
+      display: none;
+    }
+    .scene-visual.chapter-03-scene {
+      background: #050403;
+      box-shadow: none;
+    }
+    .scene-visual.chapter-03-scene::before,
+    .scene-visual.chapter-03-scene::after {
+      display: none;
+    }
+    .scene-visual.chapter-03-scene .scene-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 1;
+    }
+    .scene-visual.chapter-03-scene .hotspot {
+      z-index: 6;
+      min-width: 0;
+      width: 12%;
+      height: 16%;
+      border: none;
+      border-radius: 0;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+      font-size: 0;
+    }
+    .scene-visual.chapter-03-scene .hotspot.done {
+      color: transparent;
+      background: transparent;
+    }
+    .scene-visual.chapter-03-scene .hotspot.required:not(.done)::after {
+      display: none;
+    }
+    .scene-visual.chapter-04-scene {
+      background: #050403;
+      box-shadow: none;
+    }
+    .scene-visual.chapter-04-scene::before,
+    .scene-visual.chapter-04-scene::after {
+      display: none;
+    }
+    .scene-visual.chapter-04-scene .scene-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 1;
+    }
+    .scene-visual.chapter-04-scene .hotspot {
+      z-index: 6;
+      min-width: 0;
+      width: 12%;
+      height: 16%;
+      border: none;
+      border-radius: 0;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+      font-size: 0;
+    }
+    .scene-visual.chapter-04-scene .hotspot.done {
+      color: transparent;
+      background: transparent;
+    }
+    .scene-visual.chapter-04-scene .hotspot.required:not(.done)::after {
+      display: none;
+    }
+    .scene-visual.chapter-05-scene {
+      background: #050403;
+      box-shadow: none;
+    }
+    .scene-visual.chapter-05-scene::before,
+    .scene-visual.chapter-05-scene::after {
+      display: none;
+    }
+    .scene-visual.chapter-05-scene .scene-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 1;
+    }
+    .scene-visual.chapter-05-scene .hotspot {
+      z-index: 6;
+      min-width: 0;
+      width: 12%;
+      height: 16%;
+      border: none;
+      border-radius: 0;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+      font-size: 0;
+    }
+    .scene-visual.chapter-05-scene .hotspot.done {
+      color: transparent;
+      background: transparent;
+    }
+    .scene-visual.chapter-05-scene .hotspot.required:not(.done)::after {
+      display: none;
+    }
+    .scene-visual.chapter-06-scene {
+      background: #050403;
+      box-shadow: none;
+    }
+    .scene-visual.chapter-06-scene::before,
+    .scene-visual.chapter-06-scene::after {
+      display: none;
+    }
+    .scene-visual.chapter-06-scene .scene-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 1;
+    }
+    .scene-visual.chapter-06-scene .hotspot {
+      z-index: 6;
+      min-width: 0;
+      width: 12%;
+      height: 16%;
+      border: none;
+      border-radius: 0;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+      font-size: 0;
+    }
+    .scene-visual.chapter-06-scene .hotspot.done {
+      color: transparent;
+      background: transparent;
+    }
+    .scene-visual.chapter-06-scene .hotspot.required:not(.done)::after {
+      display: none;
+    }
+    .scene-visual.chapter-07-scene {
+      background: #050403;
+      box-shadow: none;
+    }
+    .scene-visual.chapter-07-scene::before,
+    .scene-visual.chapter-07-scene::after {
+      display: none;
+    }
+    .scene-visual.chapter-07-scene .scene-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 1;
+    }
+    .scene-visual.chapter-07-scene .hotspot {
+      z-index: 6;
+      min-width: 0;
+      width: 12%;
+      height: 16%;
+      border: none;
+      border-radius: 0;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+      font-size: 0;
+    }
+    .scene-visual.chapter-07-scene .hotspot.done {
+      color: transparent;
+      background: transparent;
+    }
+    .scene-visual.chapter-07-scene .hotspot.required:not(.done)::after {
+      display: none;
+    }
+    .scene-visual.chapter-08-scene {
+      background: #050403;
+      box-shadow: none;
+    }
+    .scene-visual.chapter-08-scene::before,
+    .scene-visual.chapter-08-scene::after {
+      display: none;
+    }
+    .scene-visual.chapter-08-scene .scene-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 1;
+    }
+    .scene-visual.chapter-08-scene .hotspot {
+      z-index: 6;
+      min-width: 0;
+      width: 12%;
+      height: 16%;
+      border: none;
+      border-radius: 0;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+      font-size: 0;
+    }
+    .scene-visual.chapter-08-scene .hotspot.done {
+      color: transparent;
+      background: transparent;
+    }
+    .scene-visual.chapter-08-scene .hotspot.required:not(.done)::after {
+      display: none;
+    }
+    .scene-visual.chapter-09-scene {
+      background: #050403;
+      box-shadow: none;
+    }
+    .scene-visual.chapter-09-scene::before,
+    .scene-visual.chapter-09-scene::after {
+      display: none;
+    }
+    .scene-visual.chapter-09-scene .scene-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 1;
+    }
+    .scene-visual.chapter-09-scene .hotspot {
+      z-index: 6;
+      min-width: 0;
+      width: 12%;
+      height: 16%;
+      border: none;
+      border-radius: 0;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+      font-size: 0;
+    }
+    .scene-visual.chapter-09-scene .hotspot.done {
+      color: transparent;
+      background: transparent;
+    }
+    .scene-visual.chapter-09-scene .hotspot.required:not(.done)::after {
+      display: none;
+    }
+    .scene-visual.chapter-10-scene {
+      background: #050403;
+      box-shadow: none;
+    }
+    .scene-visual.chapter-10-scene::before,
+    .scene-visual.chapter-10-scene::after {
+      display: none;
+    }
+    .scene-visual.chapter-10-scene .scene-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 1;
+    }
+    .scene-visual.chapter-10-scene .hotspot {
+      z-index: 6;
+      min-width: 0;
+      width: 12%;
+      height: 16%;
+      border: none;
+      border-radius: 0;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+      font-size: 0;
+    }
+    .scene-visual.chapter-10-scene .hotspot.done {
+      color: transparent;
+      background: transparent;
+    }
+    .scene-visual.chapter-10-scene .hotspot.required:not(.done)::after {
+      display: none;
+    }
+    .scene-visual.chapter-11-scene {
+      background: #050403;
+      box-shadow: none;
+    }
+    .scene-visual.chapter-11-scene::before,
+    .scene-visual.chapter-11-scene::after {
+      display: none;
+    }
+    .scene-visual.chapter-11-scene .scene-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      z-index: 1;
+    }
+    .scene-visual.chapter-11-scene .hotspot {
+      z-index: 6;
+      min-width: 0;
+      width: 12%;
+      height: 16%;
+      border: none;
+      border-radius: 0;
+      color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+      font-size: 0;
+    }
+    .scene-visual.chapter-11-scene .hotspot.done {
+      color: transparent;
+      background: transparent;
+    }
+    .scene-visual.chapter-11-scene .hotspot.required:not(.done)::after {
+      display: none;
+    }
     .hotspot {
       position: absolute;
       left: calc(var(--x) * 1%);
@@ -424,6 +1114,11 @@
       margin-top: 16px;
     }
     .chapter-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-secondary {
+      color: var(--gold);
+      border-color: rgba(182,138,76,.58);
+      background: rgba(24,16,11,.62);
+    }
 
     .tabs {
       display: grid;
@@ -740,6 +1435,7 @@
             <span id="sceneProgress">关键调查点：0 / 0</span>
             <div class="chapter-actions">
               <button class="btn" id="deductionPromptBtn" type="button" hidden>阶段性推理</button>
+              <button class="btn btn-secondary" id="prevBtn" type="button">返回上一章</button>
               <button class="btn btn-primary" id="nextBtn" type="button">下一章</button>
             </div>
           </div>
@@ -892,9 +1588,9 @@
           investigationScene: {
             title: "清晨的诊所与小镇街口",
             hotspots: [
-              { id: "window", label: "雨窗", x: 22, y: 34, required: true, description: "雨水把街景涂成模糊的墨迹，行人交谈时会下意识避开弗拉尔斯太太的名字。" },
-              { id: "casebook", label: "病历本", x: 48, y: 58, required: true, description: "医生的记录整齐克制，几乎没有情绪。这种克制让整件事显得更冷。" },
-              { id: "street", label: "街角闲谈", x: 75, y: 47, description: "几个村民在邮局外压低声音，他们更愿意说‘不寻常’，而不是说‘可怕’。" }
+              { id: "window", label: "雨窗", x: 22, y: 27, required: true, description: "雨水把街景涂成模糊的墨迹，行人交谈时会下意识避开弗拉尔斯太太的名字。" },
+              { id: "casebook", label: "病历本", x: 43, y: 69, required: true, description: "医生的记录整齐克制，几乎没有情绪。这种克制让整件事显得更冷。" },
+              { id: "street", label: "街角闲谈", x: 90, y: 43, description: "几个村民在邮局外压低声音，他们更愿意说‘不寻常’，而不是说‘可怕’。" }
             ]
           }
         },
@@ -907,9 +1603,9 @@
           investigationScene: {
             title: "谢泼德家的早餐桌",
             hotspots: [
-              { id: "tea", label: "早餐桌", x: 35, y: 55, required: true, description: "茶杯边缘还留着热气。卡洛琳的每句话都像不经意，却精准落在要害。" },
-              { id: "telegram", label: "邀约便笺", x: 61, y: 42, required: true, description: "罗杰的便笺写得克制，但墨迹停顿处显出焦躁。" },
-              { id: "curtain", label: "窗帘", x: 78, y: 28, description: "从这里能看见邮差经过。小镇里的消息通常比信件先到。" }
+              { id: "tea", label: "早餐桌", x: 18, y: 55, required: true, description: "茶杯边缘还留着热气。卡洛琳的每句话都像不经意，却精准落在要害。" },
+              { id: "telegram", label: "邀约便笺", x: 66, y: 68, required: true, description: "罗杰的便笺写得克制，但墨迹停顿处显出焦躁。" },
+              { id: "curtain", label: "窗帘", x: 82, y: 28, description: "从这里能看见邮差经过。小镇里的消息通常比信件先到。" }
             ]
           }
         },
@@ -922,11 +1618,11 @@
           investigationScene: {
             title: "罗杰的密闭书房",
             hotspots: [
-              { id: "desk", label: "书桌", x: 42, y: 58, required: true, description: "桌上散落着信纸，墨水尚未完全干透。某些内容显然被急切翻动过。", unlockClues: ["clue-letter"] },
-              { id: "lock", label: "门锁", x: 18, y: 48, required: true, description: "门锁看似正常，却把所有人的想象都困在‘密室’二字里。", unlockClues: ["clue-locked-study"] },
-              { id: "bell", label: "铃绳", x: 56, y: 34, description: "铃绳静静垂着。帕克对这片区域的反应有些过分紧张。", unlockClues: ["clue-parker-nerves"] },
-              { id: "rug", label: "地毯", x: 66, y: 73, description: "地毯纹路复杂，足以掩盖许多细微移动。" },
-              { id: "fire", label: "壁炉", x: 82, y: 50, description: "炉火不旺，但灰烬像刚被人拨动过。" }
+              { id: "desk", label: "书桌", x: 50, y: 47, required: true, description: "桌上散落着信纸，墨水尚未完全干透。某些内容显然被急切翻动过。", unlockClues: ["clue-letter"] },
+              { id: "lock", label: "门锁", x: 14, y: 34, required: true, description: "门锁看似正常，却把所有人的想象都困在‘密室’二字里。", unlockClues: ["clue-locked-study"] },
+              { id: "bell", label: "铃绳", x: 69, y: 16, description: "铃绳静静垂着。帕克对这片区域的反应有些过分紧张。", unlockClues: ["clue-parker-nerves"] },
+              { id: "rug", label: "地毯", x: 34, y: 88, description: "地毯纹路复杂，足以掩盖许多细微移动。" },
+              { id: "fire", label: "壁炉", x: 96, y: 49, description: "炉火不旺，但灰烬像刚被人拨动过。" }
             ]
           },
           choices: [
@@ -945,9 +1641,9 @@
           investigationScene: {
             title: "庄园会客厅",
             hotspots: [
-              { id: "clock", label: "壁钟", x: 38, y: 30, required: true, description: "壁钟的时间被多次提起。越多人强调同一时间，它越需要被核对。" },
-              { id: "flora-seat", label: "弗洛拉座位", x: 52, y: 61, required: true, description: "她避开了关于细节的追问，像怕某个小动作被放大。", unlockClues: ["clue-flora-lie"] },
-              { id: "letters", label: "小抽屉", x: 70, y: 58, description: "抽屉被关得很紧，不像无意碰过。" }
+              { id: "clock", label: "壁钟", x: 30, y: 19, required: true, description: "壁钟的时间被多次提起。越多人强调同一时间，它越需要被核对。" },
+              { id: "flora-seat", label: "弗洛拉座位", x: 55, y: 52, required: true, description: "她避开了关于细节的追问，像怕某个小动作被放大。", unlockClues: ["clue-flora-lie"] },
+              { id: "letters", label: "小抽屉", x: 80, y: 52, description: "抽屉被关得很紧，不像无意碰过。" }
             ]
           },
           deductionQuestion: { question: "你认为弗洛拉是否说谎？", options: ["是，她隐瞒了行动", "否，她只是紧张", "暂时无法判断"], saveAs: "floraTruth" }
@@ -961,9 +1657,9 @@
           investigationScene: {
             title: "庄园花园小径",
             hotspots: [
-              { id: "path", label: "花园小径", x: 34, y: 68, required: true, description: "泥土被雨水压平，只有零散痕迹残留。它们不足以单独证明任何人的行动。" },
-              { id: "bench", label: "长椅", x: 58, y: 54, description: "少校曾在这里独自停留，像在忍耐某种不能说出口的情绪。" },
-              { id: "window-view", label: "书房窗景", x: 74, y: 35, required: true, description: "从花园可望见书房窗户，但雨夜的能见度并不可靠。" }
+              { id: "path", label: "花园小径", x: 20, y: 60, required: true, description: "泥土被雨水压平，只有零散痕迹残留。它们不足以单独证明任何人的行动。" },
+              { id: "bench", label: "长椅", x: 58, y: 50, description: "少校曾在这里独自停留，像在忍耐某种不能说出口的情绪。" },
+              { id: "window-view", label: "书房窗景", x: 80, y: 24, required: true, description: "从花园可望见书房窗户，但雨夜的能见度并不可靠。" }
             ]
           }
         },
@@ -976,9 +1672,9 @@
           investigationScene: {
             title: "波洛临时调查桌",
             hotspots: [
-              { id: "timeline", label: "时间线", x: 30, y: 55, required: true, description: "波洛把所有时间点排开，像把怀表拆成齿轮。" },
-              { id: "pins", label: "证据图钉", x: 55, y: 45, required: true, description: "图钉之间的线并不总是指向事实，有时只指向人们希望你相信的方向。" },
-              { id: "tea", label: "冷茶", x: 74, y: 68, description: "波洛没有喝完茶。他似乎在等某个人把话说得太完整。" }
+              { id: "timeline", label: "时间线", x: 34, y: 56, required: true, description: "波洛把所有时间点排开，像把怀表拆成齿轮。" },
+              { id: "pins", label: "证据图钉", x: 61, y: 49, required: true, description: "图钉之间的线并不总是指向事实，有时只指向人们希望你相信的方向。" },
+              { id: "tea", label: "冷茶", x: 93, y: 56, description: "波洛没有喝完茶。他似乎在等某个人把话说得太完整。" }
             ]
           },
           choices: [
@@ -997,9 +1693,9 @@
           investigationScene: {
             title: "管家休息室",
             hotspots: [
-              { id: "ledger", label: "旧账册", x: 34, y: 46, required: true, description: "账册里夹着旧雇主的评价，帕克的过去并不体面。", unlockClues: ["clue-parker-theft"] },
-              { id: "uniform", label: "制服", x: 58, y: 52, description: "制服熨得笔挺，像帕克努力维持的尊严。" },
-              { id: "keyring", label: "钥匙圈", x: 75, y: 36, required: true, description: "钥匙数量与职责相符，暂时看不出额外通道。" }
+              { id: "ledger", label: "旧账册", x: 33, y: 44, required: true, description: "账册里夹着旧雇主的评价，帕克的过去并不体面。", unlockClues: ["clue-parker-theft"] },
+              { id: "uniform", label: "制服", x: 63, y: 53, description: "制服熨得笔挺，像帕克努力维持的尊严。" },
+              { id: "keyring", label: "钥匙圈", x: 85, y: 66, required: true, description: "钥匙数量与职责相符，暂时看不出额外通道。" }
             ]
           }
         },
@@ -1012,9 +1708,9 @@
           investigationScene: {
             title: "弗洛拉的房间",
             hotspots: [
-              { id: "jewel", label: "首饰盒", x: 42, y: 58, required: true, description: "盒内物件的位置暴露了她真正想遮掩的羞耻。" },
-              { id: "mirror", label: "镜前", x: 66, y: 42, description: "镜子里的人比证词更疲惫。" },
-              { id: "handkerchief", label: "手帕", x: 30, y: 72, required: true, description: "手帕被揉得很皱。她怕的不是审判，而是体面碎裂。" }
+              { id: "jewel", label: "首饰盒", x: 47, y: 58, required: true, description: "盒内物件的位置暴露了她真正想遮掩的羞耻。" },
+              { id: "mirror", label: "镜前", x: 77, y: 74, description: "镜子里的人比证词更疲惫。" },
+              { id: "handkerchief", label: "手帕", x: 23, y: 56, required: true, description: "手帕被揉得很皱。她怕的不是审判，而是体面碎裂。" }
             ]
           }
         },
@@ -1027,10 +1723,10 @@
           investigationScene: {
             title: "书房窗外与走廊",
             hotspots: [
-              { id: "corridor", label: "走廊声响", x: 28, y: 48, required: true, description: "走廊里确实有人听见书房传来交谈声，但声音并不等于人物。", unlockClues: ["clue-voice"] },
-              { id: "window", label: "窗边人影", x: 72, y: 42, required: true, description: "窗边轮廓像刻意给人看的黑影。", unlockClues: ["clue-window-shadow"] },
-              { id: "mud", label: "泥土", x: 66, y: 78, description: "泥土被雨水扰乱，痕迹不够诚实。" },
-              { id: "curtain", label: "窗帘", x: 82, y: 30, description: "窗帘半垂，足以制造一种恰到好处的遮挡。" }
+              { id: "corridor", label: "走廊声响", x: 24, y: 45, required: true, description: "走廊里确实有人听见书房传来交谈声，但声音并不等于人物。", unlockClues: ["clue-voice"] },
+              { id: "window", label: "窗边人影", x: 84, y: 21, required: true, description: "窗边轮廓像刻意给人看的黑影。", unlockClues: ["clue-window-shadow"] },
+              { id: "mud", label: "泥土", x: 78, y: 82, description: "泥土被雨水扰乱，痕迹不够诚实。" },
+              { id: "curtain", label: "窗帘", x: 56, y: 60, description: "窗帘半垂，足以制造一种恰到好处的遮挡。" }
             ]
           },
           deductionQuestion: { question: "窗边人影说明了什么？", options: ["可能有外来者", "可能是误导舞台", "说明书房窗户一定打开过"], saveAs: "windowMeaning" }
@@ -1044,9 +1740,10 @@
           investigationScene: {
             title: "残信与壁炉",
             hotspots: [
-              { id: "ashes", label: "壁炉灰烬", x: 70, y: 58, required: true, description: "灰烬里有纸片残边，最关键的文字已经不在。", unlockClues: ["clue-damaged-letter"] },
-              { id: "envelope", label: "信封", x: 42, y: 46, required: true, description: "信封保存得比内容完整，像有人只关心抹掉某一段。" },
-              { id: "knife", label: "裁纸刀", x: 54, y: 68, description: "裁纸刀锋利，却不一定和死亡直接相关。" }
+              { id: "ashes", label: "壁炉灰烬", x: 78, y: 76, required: true, description: "灰烬里有纸片残边，最关键的文字已经不在。", unlockClues: ["clue-damaged-letter"] },
+              { id: "envelope", label: "信封", x: 30, y: 49, required: true, description: "信封保存得比内容完整，像有人只关心抹掉某一段。" },
+              { id: "knife", label: "裁纸刀", x: 43, y: 71, description: "裁纸刀锋利，却不一定和死亡直接相关。" },
+              { id: "fireplace", label: "壁炉", x: 76, y: 48, description: "炉火仍在跳动，足以让纸张消失，却未必能烧尽所有痕迹。" }
             ]
           }
         },
@@ -1059,9 +1756,9 @@
           investigationScene: {
             title: "证词重排桌",
             hotspots: [
-              { id: "cards", label: "证词卡", x: 35, y: 56, required: true, description: "每张证词都能解释一部分事实，也能遮住另一部分事实。" },
-              { id: "blank", label: "空白处", x: 62, y: 45, required: true, description: "空白不是没有内容，而是内容被安排到你不会追问的位置。", unlockClues: ["clue-narrative-gap"] },
-              { id: "thread", label: "红线", x: 76, y: 66, description: "红线连接得越漂亮，越要怀疑它是否被人替你拉好。" }
+              { id: "cards", label: "证词卡", x: 35, y: 55, required: true, description: "每张证词都能解释一部分事实，也能遮住另一部分事实。" },
+              { id: "blank", label: "空白处", x: 62, y: 44, required: true, description: "空白不是没有内容，而是内容被安排到你不会追问的位置。", unlockClues: ["clue-narrative-gap"] },
+              { id: "thread", label: "红线", x: 78, y: 66, description: "红线连接得越漂亮，越要怀疑它是否被人替你拉好。" }
             ]
           },
           choices: [
@@ -1080,9 +1777,9 @@
           investigationScene: {
             title: "最后的档案桌",
             hotspots: [
-              { id: "archive", label: "全部档案", x: 35, y: 56, required: true, description: "所有线索都已摊开。它们彼此争论，却都指向一个问题：谁控制了讲述顺序？" },
-              { id: "chair", label: "空椅子", x: 62, y: 45, required: true, description: "空椅子并不代表缺席。有些人一直在场，只是站在记录者的位置。" },
-              { id: "lamp", label: "油灯", x: 78, y: 35, description: "灯光照亮纸面，也制造阴影。" }
+              { id: "archive", label: "全部档案", x: 15, y: 62, required: true, description: "所有线索都已摊开。它们彼此争论，却都指向一个问题：谁控制了讲述顺序？" },
+              { id: "chair", label: "空椅子", x: 61, y: 30, required: true, description: "空椅子并不代表缺席。有些人一直在场，只是站在记录者的位置。" },
+              { id: "lamp", label: "油灯", x: 94, y: 29, description: "灯光照亮纸面，也制造阴影。" }
             ]
           },
           deductionQuestion: { question: "你是否愿意重新审视叙述者本人？", options: ["愿意", "仍优先怀疑外围人物", "需要更多证据"], saveAs: "reviewNarrator" }
@@ -1115,6 +1812,7 @@
       selectedBoard: [],
       links: [],
       playerDeductions: [],
+      viewChapter: null,
       finalOpen: false,
       finalSubmitted: false,
       finalChoice: null
@@ -1139,8 +1837,12 @@
       saveState.timer = setTimeout(() => $("saveStatus").textContent = "本地存档：自动同步", 1600);
     }
 
+    function activeChapterIndex() {
+      return gameState.viewChapter ?? gameState.currentChapter;
+    }
+
     function chapter() {
-      return CASE_DATA.chapters[gameState.currentChapter] || null;
+      return CASE_DATA.chapters[activeChapterIndex()] || null;
     }
     function person(id) { return CASE_DATA.people.find(item => item.id === id); }
     function clue(id) { return CASE_DATA.clues.find(item => item.id === id); }
@@ -1237,6 +1939,13 @@
 
     function nextChapter() {
       if (!gameState.started) return startGame();
+      if (gameState.viewChapter !== null && gameState.viewChapter < gameState.currentChapter) {
+        gameState.viewChapter += 1;
+        if (gameState.viewChapter >= gameState.currentChapter) gameState.viewChapter = null;
+        render();
+        $("game").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
       const ch = chapter();
       if (!requiredDone(ch)) {
         toast("仍有关键调查点未完成。");
@@ -1257,6 +1966,15 @@
       gameState.currentChapter += 1;
       enterChapter(CASE_DATA.chapters[gameState.currentChapter]);
       saveState();
+      render();
+      $("game").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function previousChapter() {
+      if (!gameState.started) return;
+      const index = activeChapterIndex();
+      if (index <= 0) return;
+      gameState.viewChapter = index - 1;
       render();
       $("game").scrollIntoView({ behavior: "smooth" });
     }
@@ -1305,7 +2023,20 @@
 
     function renderStory() {
       const ch = chapter();
+      const storyCard = document.querySelector(".story-card");
       if (!ch) {
+        storyCard.classList.remove("chapter-00-bg");
+        storyCard.classList.remove("chapter-01-bg");
+        storyCard.classList.remove("chapter-02-bg");
+        storyCard.classList.remove("chapter-03-bg");
+        storyCard.classList.remove("chapter-04-bg");
+        storyCard.classList.remove("chapter-05-bg");
+        storyCard.classList.remove("chapter-06-bg");
+        storyCard.classList.remove("chapter-07-bg");
+        storyCard.classList.remove("chapter-08-bg");
+        storyCard.classList.remove("chapter-09-bg");
+        storyCard.classList.remove("chapter-10-bg");
+        storyCard.classList.remove("chapter-11-bg");
         $("chapterLabel").textContent = "尚未开幕";
         $("progressText").textContent = "0 / 12";
         $("progressBar").style.width = "0%";
@@ -1316,9 +2047,22 @@
         $("poirotNote").textContent = "真正重要的，不只是你看见了什么，还有是谁让你看见这些。";
         return;
       }
+      storyCard.classList.toggle("chapter-00-bg", ch.id === "chapter-00");
+      storyCard.classList.toggle("chapter-01-bg", ch.id === "chapter-01");
+      storyCard.classList.toggle("chapter-02-bg", ch.id === "chapter-02");
+      storyCard.classList.toggle("chapter-03-bg", ch.id === "chapter-03");
+      storyCard.classList.toggle("chapter-04-bg", ch.id === "chapter-04");
+      storyCard.classList.toggle("chapter-05-bg", ch.id === "chapter-05");
+      storyCard.classList.toggle("chapter-06-bg", ch.id === "chapter-06");
+      storyCard.classList.toggle("chapter-07-bg", ch.id === "chapter-07");
+      storyCard.classList.toggle("chapter-08-bg", ch.id === "chapter-08");
+      storyCard.classList.toggle("chapter-09-bg", ch.id === "chapter-09");
+      storyCard.classList.toggle("chapter-10-bg", ch.id === "chapter-10");
+      storyCard.classList.toggle("chapter-11-bg", ch.id === "chapter-11");
       $("chapterLabel").textContent = ch.title;
-      $("progressText").textContent = `${gameState.currentChapter + 1} / ${CASE_DATA.chapters.length}`;
-      $("progressBar").style.width = `${Math.round(((gameState.currentChapter + 1) / CASE_DATA.chapters.length) * 100)}%`;
+      const index = activeChapterIndex();
+      $("progressText").textContent = `${index + 1} / ${CASE_DATA.chapters.length}`;
+      $("progressBar").style.width = `${Math.round(((index + 1) / CASE_DATA.chapters.length) * 100)}%`;
       $("chapterTitle").textContent = ch.title;
       $("chapterStory").textContent = ch.story;
       $("chapterPeople").textContent = ch.unlockPeople.length ? ch.unlockPeople.map(id => person(id).name).join("、") : "本章无新增人物";
@@ -1336,10 +2080,95 @@
         $("sceneTitle").textContent = "调查场景未开启";
         $("sceneProgress").textContent = "关键调查点：0 / 0";
         $("nextBtn").textContent = "开始调查";
+        $("prevBtn").disabled = true;
         return;
       }
       $("sceneTitle").textContent = ch.investigationScene.title;
-      visual.className = `scene-visual ${ch.sceneClass}`;
+      visual.className = `scene-visual ${ch.sceneClass} ${ch.id === "chapter-00" ? "chapter-00-scene" : ""} ${ch.id === "chapter-01" ? "chapter-01-scene" : ""} ${ch.id === "chapter-02" ? "chapter-02-scene" : ""} ${ch.id === "chapter-03" ? "chapter-03-scene" : ""} ${ch.id === "chapter-04" ? "chapter-04-scene" : ""} ${ch.id === "chapter-05" ? "chapter-05-scene" : ""} ${ch.id === "chapter-06" ? "chapter-06-scene" : ""} ${ch.id === "chapter-07" ? "chapter-07-scene" : ""} ${ch.id === "chapter-08" ? "chapter-08-scene" : ""} ${ch.id === "chapter-09" ? "chapter-09-scene" : ""} ${ch.id === "chapter-10" ? "chapter-10-scene" : ""} ${ch.id === "chapter-11" ? "chapter-11-scene" : ""}`;
+      if (ch.id === "chapter-00") {
+        const image = document.createElement("img");
+        image.className = "scene-bg-image";
+        image.src = "assets/images/chapter00-clinic-rain-scene.jpg";
+        image.alt = "序章诊所雨夜调查场景";
+        visual.appendChild(image);
+      }
+      if (ch.id === "chapter-01") {
+        const image = document.createElement("img");
+        image.className = "scene-bg-image";
+        image.src = "assets/images/chapter01-breakfast-scene.jpg";
+        image.alt = "第1章早餐桌调查场景";
+        visual.appendChild(image);
+      }
+      if (ch.id === "chapter-02") {
+        const image = document.createElement("img");
+        image.className = "scene-bg-image";
+        image.src = "assets/images/chapter02-study-investigation.jpg";
+        image.alt = "第2章书房调查场景";
+        visual.appendChild(image);
+      }
+      if (ch.id === "chapter-03") {
+        const image = document.createElement("img");
+        image.className = "scene-bg-image";
+        image.src = "assets/images/chapter03-flora-parlor-scene.jpg";
+        image.alt = "第3章会客厅调查场景";
+        visual.appendChild(image);
+      }
+      if (ch.id === "chapter-04") {
+        const image = document.createElement("img");
+        image.className = "scene-bg-image";
+        image.src = "assets/images/chapter04-garden-path-scene.jpg";
+        image.alt = "第4章花园小径调查场景";
+        visual.appendChild(image);
+      }
+      if (ch.id === "chapter-05") {
+        const image = document.createElement("img");
+        image.className = "scene-bg-image";
+        image.src = "assets/images/chapter05-poirot-desk-scene.jpg";
+        image.alt = "第5章波洛临时调查桌场景";
+        visual.appendChild(image);
+      }
+      if (ch.id === "chapter-06") {
+        const image = document.createElement("img");
+        image.className = "scene-bg-image";
+        image.src = "assets/images/chapter06-parker-room-scene.jpg";
+        image.alt = "第6章管家休息室调查场景";
+        visual.appendChild(image);
+      }
+      if (ch.id === "chapter-07") {
+        const image = document.createElement("img");
+        image.className = "scene-bg-image";
+        image.src = "assets/images/chapter07-flora-room-scene.jpg";
+        image.alt = "第7章弗洛拉房间调查场景";
+        visual.appendChild(image);
+      }
+      if (ch.id === "chapter-08") {
+        const image = document.createElement("img");
+        image.className = "scene-bg-image";
+        image.src = "assets/images/chapter08-window-corridor-scene.jpg";
+        image.alt = "第8章书房窗外与走廊调查场景";
+        visual.appendChild(image);
+      }
+      if (ch.id === "chapter-09") {
+        const image = document.createElement("img");
+        image.className = "scene-bg-image";
+        image.src = "assets/images/chapter09-letter-fireplace-scene.jpg";
+        image.alt = "第9章残信与壁炉调查场景";
+        visual.appendChild(image);
+      }
+      if (ch.id === "chapter-10") {
+        const image = document.createElement("img");
+        image.className = "scene-bg-image";
+        image.src = "assets/images/chapter10-testimony-board-scene.jpg";
+        image.alt = "第10章证词重排桌调查场景";
+        visual.appendChild(image);
+      }
+      if (ch.id === "chapter-11") {
+        const image = document.createElement("img");
+        image.className = "scene-bg-image";
+        image.src = "assets/images/chapter11-final-archive-scene.jpg";
+        image.alt = "第11章最后的档案桌调查场景";
+        visual.appendChild(image);
+      }
       const done = gameState.investigated[ch.id] || [];
       const required = ch.investigationScene.hotspots.filter(item => item.required);
       ch.investigationScene.hotspots.forEach(spot => {
@@ -1349,14 +2178,16 @@
         btn.style.setProperty("--x", spot.x);
         btn.style.setProperty("--y", spot.y);
         btn.title = spot.label;
-        btn.textContent = done.includes(spot.id) ? "查" : "?";
+        btn.textContent = ch.id === "chapter-00" || ch.id === "chapter-01" || ch.id === "chapter-02" || ch.id === "chapter-03" || ch.id === "chapter-04" || ch.id === "chapter-05" || ch.id === "chapter-06" || ch.id === "chapter-07" || ch.id === "chapter-08" || ch.id === "chapter-09" || ch.id === "chapter-10" || ch.id === "chapter-11" ? "" : done.includes(spot.id) ? "查" : "?";
         btn.addEventListener("click", () => clickHotspot(spot.id));
         visual.appendChild(btn);
       });
       const requiredDoneCount = required.filter(item => done.includes(item.id)).length;
       $("sceneProgress").textContent = `关键调查点：${requiredDoneCount} / ${required.length}`;
-      $("nextBtn").textContent = gameState.currentChapter >= CASE_DATA.chapters.length - 1 ? "进入终局推理" : "推进下一章";
-      $("nextBtn").disabled = !requiredDone(ch);
+      const isReviewingPast = gameState.viewChapter !== null && gameState.viewChapter < gameState.currentChapter;
+      $("prevBtn").disabled = activeChapterIndex() <= 0;
+      $("nextBtn").textContent = isReviewingPast ? "查看下一章" : gameState.currentChapter >= CASE_DATA.chapters.length - 1 ? "进入终局推理" : "推进下一章";
+      $("nextBtn").disabled = isReviewingPast ? false : !requiredDone(ch);
     }
 
     function renderSideTabs() {
@@ -1724,6 +2555,7 @@
 
     bindPosterHotspots();
     $("nextBtn").addEventListener("click", nextChapter);
+    $("prevBtn").addEventListener("click", previousChapter);
     $("deductionPromptBtn").addEventListener("click", openStageDeduction);
     $("createLinkBtn").addEventListener("click", createLink);
     $("finalForm").addEventListener("submit", submitFinal);
