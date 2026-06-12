@@ -1613,9 +1613,9 @@
           investigationScene: {
             title: "谢泼德家的早餐桌",
             hotspots: [
-              { id: "tea", label: "早餐桌", x: 18, y: 55, required: true, description: "茶杯边缘还留着热气。卡洛琳的每句话都像不经意，却精准落在要害。" },
-              { id: "telegram", label: "邀约便笺", x: 66, y: 68, required: true, description: "罗杰的便笺写得克制，但墨迹停顿处显出焦躁。" },
-              { id: "curtain", label: "窗帘", x: 82, y: 28, description: "从这里能看见邮差经过。小镇里的消息通常比信件先到。" }
+              { id: "tea", label: "早餐桌", x: 18, y: 55, required: true, description: "茶杯边缘还留着热气。卡洛琳的每句话都像不经意，却精准落在要害。", detailImage: "assets/images/prologue-breakfast-table-detail.jpg" },
+              { id: "telegram", label: "邀约便笺", x: 66, y: 68, required: true, description: "罗杰的便笺写得克制，但墨迹停顿处显出焦躁。", detailImage: "assets/images/prologue-invitation-note-detail.jpg" },
+              { id: "curtain", label: "窗帘", x: 82, y: 28, description: "从这里能看见邮差经过。小镇里的消息通常比信件先到。", detailImage: "assets/images/prologue-curtain-detail.jpg" }
             ]
           }
         },
@@ -1628,11 +1628,11 @@
           investigationScene: {
             title: "罗杰的密闭书房",
             hotspots: [
-              { id: "desk", label: "书桌", x: 50, y: 47, required: true, description: "桌上散落着信纸，墨水尚未完全干透。某些内容显然被急切翻动过。", unlockClues: ["clue-letter"] },
-              { id: "lock", label: "门锁", x: 14, y: 34, required: true, description: "门锁看似正常，却把所有人的想象都困在‘密室’二字里。", unlockClues: ["clue-locked-study"] },
-              { id: "bell", label: "铃绳", x: 69, y: 16, description: "铃绳静静垂着。帕克对这片区域的反应有些过分紧张。", unlockClues: ["clue-parker-nerves"] },
-              { id: "rug", label: "地毯", x: 34, y: 88, description: "地毯纹路复杂，足以掩盖许多细微移动。" },
-              { id: "fire", label: "壁炉", x: 96, y: 49, description: "炉火不旺，但灰烬像刚被人拨动过。" }
+              { id: "desk", label: "书桌", x: 50, y: 47, required: true, description: "桌上散落着信纸，墨水尚未完全干透。某些内容显然被急切翻动过。", unlockClues: ["clue-letter"], detailImage: "assets/images/prologue-writing-desk-detail.jpg" },
+              { id: "lock", label: "门锁", x: 14, y: 34, required: true, description: "门锁看似正常，却把所有人的想象都困在‘密室’二字里。", unlockClues: ["clue-locked-study"], detailImage: "assets/images/prologue-door-lock-detail.jpg" },
+              { id: "bell", label: "铃绳", x: 69, y: 16, description: "铃绳静静垂着。帕克对这片区域的反应有些过分紧张。", unlockClues: ["clue-parker-nerves"], detailImage: "assets/images/prologue-bell-rope-detail.jpg" },
+              { id: "rug", label: "地毯", x: 34, y: 88, description: "地毯纹路复杂，足以掩盖许多细微移动。", detailImage: "assets/images/prologue-carpet-detail.jpg" },
+              { id: "fire", label: "壁炉", x: 96, y: 49, description: "炉火不旺，但灰烬像刚被人拨动过。", detailImage: "assets/images/prologue-fireplace-detail.jpg" }
             ]
           },
           choices: [
@@ -1651,9 +1651,9 @@
           investigationScene: {
             title: "庄园会客厅",
             hotspots: [
-              { id: "clock", label: "壁钟", x: 30, y: 19, required: true, description: "壁钟的时间被多次提起。越多人强调同一时间，它越需要被核对。" },
-              { id: "flora-seat", label: "弗洛拉座位", x: 55, y: 52, required: true, description: "她避开了关于细节的追问，像怕某个小动作被放大。", unlockClues: ["clue-flora-lie"] },
-              { id: "letters", label: "小抽屉", x: 80, y: 52, description: "抽屉被关得很紧，不像无意碰过。" }
+              { id: "clock", label: "壁钟", x: 30, y: 19, required: true, description: "壁钟的时间被多次提起。越多人强调同一时间，它越需要被核对。", detailImage: "assets/images/prologue-wall-clock-detail.jpg" },
+              { id: "flora-seat", label: "弗洛拉座位", x: 55, y: 52, required: true, description: "她避开了关于细节的追问，像怕某个小动作被放大。", unlockClues: ["clue-flora-lie"], detailImage: "assets/images/prologue-flora-seat-detail.jpg" },
+              { id: "letters", label: "小抽屉", x: 80, y: 52, description: "抽屉被关得很紧，不像无意碰过。", detailImage: "assets/images/prologue-small-drawer-detail.jpg" }
             ]
           },
           deductionQuestion: { question: "你认为弗洛拉是否说谎？", options: ["是，她隐瞒了行动", "否，她只是紧张", "暂时无法判断"], saveAs: "floraTruth" }
@@ -1667,9 +1667,9 @@
           investigationScene: {
             title: "庄园花园小径",
             hotspots: [
-              { id: "path", label: "花园小径", x: 20, y: 60, required: true, description: "泥土被雨水压平，只有零散痕迹残留。它们不足以单独证明任何人的行动。" },
-              { id: "bench", label: "长椅", x: 58, y: 50, description: "少校曾在这里独自停留，像在忍耐某种不能说出口的情绪。" },
-              { id: "window-view", label: "书房窗景", x: 80, y: 24, required: true, description: "从花园可望见书房窗户，但雨夜的能见度并不可靠。" }
+              { id: "path", label: "花园小径", x: 20, y: 60, required: true, description: "泥土被雨水压平，只有零散痕迹残留。它们不足以单独证明任何人的行动。", detailImage: "assets/images/prologue-garden-path-detail.jpg" },
+              { id: "bench", label: "长椅", x: 58, y: 50, description: "少校曾在这里独自停留，像在忍耐某种不能说出口的情绪。", detailImage: "assets/images/prologue-garden-bench-detail.jpg" },
+              { id: "window-view", label: "书房窗景", x: 80, y: 24, required: true, description: "从花园可望见书房窗户，但雨夜的能见度并不可靠。", detailImage: "assets/images/prologue-study-window-view-detail.jpg" }
             ]
           }
         },
