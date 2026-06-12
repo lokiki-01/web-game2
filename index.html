@@ -315,9 +315,9 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at center, rgba(0,0,0,0.12) 35%, rgba(0,0,0,0.26) 100%),
-        linear-gradient(90deg, rgba(10,4,2,0.34), rgba(10,4,2,0.22)),
-        linear-gradient(180deg, rgba(10,4,2,0.26), rgba(10,4,2,0.18));
+        radial-gradient(circle at center, rgba(0,0,0,0.16) 34%, rgba(0,0,0,0.32) 100%),
+        linear-gradient(90deg, rgba(10,4,2,0.42), rgba(10,4,2,0.28)),
+        linear-gradient(180deg, rgba(10,4,2,0.32), rgba(10,4,2,0.22));
       z-index: 0;
       pointer-events: none;
     }
@@ -1348,6 +1348,16 @@
     }
     .modal-card h3 { margin: 0 0 12px; color: #f0d9a7; font-size: 2rem; }
     .modal-card p { color: var(--muted); }
+    .investigation-detail-image {
+      width: 100%;
+      max-width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 12px;
+      margin: 24px 0;
+      display: block;
+    }
     .modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; }
     .toast {
       position: fixed;
@@ -1588,9 +1598,9 @@
           investigationScene: {
             title: "清晨的诊所与小镇街口",
             hotspots: [
-              { id: "window", label: "雨窗", x: 22, y: 27, required: true, description: "雨水把街景涂成模糊的墨迹，行人交谈时会下意识避开弗拉尔斯太太的名字。" },
-              { id: "casebook", label: "病历本", x: 43, y: 69, required: true, description: "医生的记录整齐克制，几乎没有情绪。这种克制让整件事显得更冷。" },
-              { id: "street", label: "街角闲谈", x: 90, y: 43, description: "几个村民在邮局外压低声音，他们更愿意说‘不寻常’，而不是说‘可怕’。" }
+              { id: "window", label: "雨窗", x: 22, y: 27, required: true, description: "雨水把街景涂成模糊的墨迹，行人交谈时会下意识避开弗拉尔斯太太的名字。", detailImage: "assets/images/prologue-rain-window-detail.jpg" },
+              { id: "casebook", label: "病历本", x: 43, y: 69, required: true, description: "医生的记录整齐克制，几乎没有情绪。这种克制让整件事显得更冷。", detailImage: "assets/images/prologue-medical-record-detail.jpg" },
+              { id: "street", label: "街角闲谈", x: 90, y: 43, description: "几个村民在邮局外压低声音，他们更愿意说‘不寻常’，而不是说‘可怕’。", detailImage: "assets/images/prologue-street-gossip-detail.jpg" }
             ]
           }
         },
@@ -1921,6 +1931,7 @@
         <p class="eyebrow">Investigation Point</p>
         <h3>${spot.label}</h3>
         <p>${spot.description}</p>
+        ${spot.detailImage ? `<img class="investigation-detail-image" src="${spot.detailImage}" alt="">` : ""}
         ${(spot.unlockClues || []).length ? `<p><strong>线索更新：</strong>${spot.unlockClues.map(id => clue(id).title).join("、")}</p>` : "<p>没有新增正式线索，但这处细节已记录在调查笔记中。</p>"}
       `);
     }
